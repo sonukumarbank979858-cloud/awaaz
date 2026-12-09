@@ -67,13 +67,13 @@ audio{width:100%;margin-top:12px}.dl{display:none;margin-top:8px;text-align:cent
 <div class="msg" id="m3"></div><audio id="a3" controls hidden></audio><a class="dl" id="d3" download="awaaz.mp3">⬇️ डाउनलोड</a>
 </div></section>
 <section id="t2" hidden><div class="card">
-<p class="small">सोनू की अपनी असली आवाज़ में हिंदी ऑडियो।</p>
-<textarea id="tx2" maxlength="1500" placeholder="जो सोनू की आवाज़ में बोलना है…"></textarea><div class="cnt"><span id="n2">0</span> / 1500</div>
-<div class="row"><div><label>PIN</label><input id="pin" type="password" inputmode="numeric" placeholder="6 अंकों का PIN"></div>
-<div><label>रफ़्तार</label><select id="cs"><option value="0.9">धीमी</option><option value="1" selected>सामान्य</option><option value="1.1">तेज़</option></select></div></div>
+<p class="small">सोनू की अपनी आवाज़ में हिंदी ऑडियो · हर वाक्य अलग बनता है, कोई भी वाक्य बदलकर दोबारा बना सकते हैं।</p>
+<textarea id="tx2" maxlength="5000" placeholder="जो सोनू की आवाज़ में बोलना है…"></textarea><div class="cnt"><span id="n2">0</span> / 5000</div>
+<div class="row"><div><label>PIN</label><input id="pin" type="password" inputmode="numeric" placeholder="6 अंकों का PIN"></div><div><label>रफ़्तार</label><select id="cs"><option value="0.9">धीमी</option><option value="1" selected>सामान्य</option><option value="1.1">तेज़</option></select></div></div>
 <button class="go" id="g2" onclick="gen2()">सोनू की आवाज़ में बनाएँ</button>
-<p class="small">मुफ़्त सर्वर पर बनता है, एक पैराग्राफ़ में 4–8 मिनट लगते हैं। पेज खुला रखें। सिर्फ़ PIN वाला ही इस्तेमाल कर सकता है।</p>
-<div class="msg" id="m2"></div><audio id="a2" controls hidden></audio><a class="dl" id="d2" download="sonu-awaaz.mp3">⬇️ MP3 डाउनलोड</a>
+<p class="small" id="sst">सर्वर देख रहे हैं…</p>
+<div class="msg" id="m2"></div><audio id="a2" controls hidden></audio><a class="dl" id="d2" download="sonu-awaaz.mp3">⬇️ पूरा MP3 डाउनलोड</a>
+<div id="ed2"></div>
 </div></section>
 </main>
 <script>
@@ -97,14 +97,25 @@ async function gen(){const t=$('tx').value.trim();if(!t){$('m1').textContent='�
  try{const r=await fetch(API+'/tts',J({text:t,voice:$('voice').value,rate:$('rate').value,pitch:$('pitch').value,volume:$('vol').value}));if(!r.ok)throw await r.text();const u=URL.createObjectURL(await r.blob());
  $('a1').src=u;$('a1').hidden=false;$('a1').play();$('d1').href=u;$('d1').style.display='block';$('m1').textContent='✅ तैयार'}
  catch(e){$('m1').innerHTML='<span class="err">गड़बड़ हुई, दोबारा दबाएँ।</span>'}$('g1').disabled=false}
-async function gen2(){const t=$('tx2').value.trim(),pin=$('pin').value.trim();if(!t){$('m2').textContent='पहले टेक्स्ट लिखें।';return}if(!pin){$('m2').textContent='PIN डालें।';return}
- localStorage.pin=pin;$('g2').disabled=true;let sec=0;const iv=setInterval(()=>$('m2').textContent=`सोनू की आवाज़ बन रही है… ${Math.floor(++sec/60)} मिनट ${sec%60} सेकंड`,1000);
- try{let r=await fetch(API+'/sonu',J({text:t,pin,speed:$('cs').value}));if(!r.ok)throw (await r.json()).error;const id=(await r.json()).id;
- for(let i=0;i<120;i++){await new Promise(z=>setTimeout(z,15000));r=await fetch(API+'/sonuget',J({id,pin}));if(r.status==200)break;if(r.status!=202)throw 'सर्वर गड़बड़'}
- if(r.status!=200)throw 'समय ज़्यादा लगा';const u=URL.createObjectURL(await r.blob());
- $('a2').src=u;$('a2').hidden=false;$('a2').play();$('d2').href=u;$('d2').style.display='block';clearInterval(iv);$('m2').textContent='✅ तैयार'}
- catch(e){clearInterval(iv);$('m2').innerHTML='<span class="err">'+(typeof e=='string'?e:'गड़बड़ हुई')+', दोबारा दबाएँ।</span>'}$('g2').disabled=false}
-$('pin').value=localStorage.pin||'';
+let SV=null,SB=[],ST=[];
+async function findSrv(){try{const r=await fetch('https://ntfy.sh/awaaz-693d5791aa77537e/json?poll=1&since=12h');const ls=(await r.text()).trim().split('\n').filter(Boolean).map(l=>JSON.parse(l)).filter(x=>x.event=='message');
+ for(const x of ls.reverse()){try{const d=JSON.parse(x.message);if(d.url&&d.until*1000>Date.now()){const h=await fetch(d.url+'/health');if(h.ok){SV=d.url;break}}else break}catch(e){}}}catch(e){}
+ $('sst').textContent=SV?'🟢 सर्वर चालू है · एक वाक्य कुछ सेकंड में':'🔴 सर्वर अभी बंद है · Hark से कहें "सोनू सर्वर चालू करो"';}
+function split2(t,n=150){t=t.replace(/\s+/g,' ').trim();const ps=t.split(/(?<=[।!?.|])\s+/);const o=[];let c='';
+ for(let p of ps){while(p.length>n){let k=p.lastIndexOf(' ',n);if(k<40)k=n;if(c){o.push(c);c=''}o.push(p.slice(0,k));p=p.slice(k).trim()}
+ if((c+' '+p).trim().length<=n)c=(c+' '+p).trim();else{if(c)o.push(c);c=p}}if(c)o.push(c);return o}
+async function one2(i){for(let a=0;a<2;a++){try{const r=await fetch(SV+'/tts',J({text:ST[i],pin:$('pin').value.trim()}));if(r.status==403)throw 'PIN ग़लत है';if(r.ok){SB[i]=await r.arrayBuffer();return}}catch(e){}}throw 'वाक्य '+(i+1)+' नहीं बना'}
+function join2(){const u=URL.createObjectURL(new Blob(SB.filter(Boolean),{type:'audio/mpeg'}));$('a2').src=u;$('a2').playbackRate=+$('cs').value;$('a2').hidden=false;$('d2').href=u;$('d2').style.display='block'}
+function draw2(){$('ed2').innerHTML=ST.map((t,i)=>`<div class="card" style="padding:8px;margin:8px 0"><textarea id="s2_${i}" style="min-height:60px">${t.replace(/</g,'&lt;')}</textarea><button onclick="pl2(${i})">▶ सुनें</button> <button onclick="re2(${i})">🔄 बदलकर दोबारा बनाएँ</button> <span id="q2_${i}" class="small"></span></div>`).join('')}
+function pl2(i){if(!SB[i])return;const a=new Audio(URL.createObjectURL(new Blob([SB[i]],{type:'audio/mpeg'})));a.playbackRate=+$('cs').value;a.play()}
+async function re2(i){ST[i]=$('s2_'+i).value.trim();$('q2_'+i).textContent='बन रहा है…';try{await one2(i);$('q2_'+i).textContent='✅ नया बना';join2();pl2(i)}catch(e){$('q2_'+i).textContent='❌ '+e}}
+async function gen2(){const t=$('tx2').value.trim();if(!t){$('m2').textContent='पहले टेक्स्ट लिखें।';return}
+ if(!$('pin').value.trim()){$('m2').textContent='PIN डालें।';return}localStorage.pin=$('pin').value.trim();if(!SV)await findSrv();if(!SV){$('m2').innerHTML='<span class="err">सर्वर बंद है।</span>';return}
+ $('g2').disabled=true;ST=split2(t);SB=[];draw2();const t0=Date.now();
+ try{for(let i=0;i<ST.length;i++){$('m2').textContent=`बन रहा है… ${i+1}/${ST.length}`;await one2(i);$('q2_'+i).textContent='✅'}
+ join2();$('a2').play();$('m2').textContent=`✅ तैयार (${Math.round((Date.now()-t0)/1000)} सेकंड) · कोई वाक्य ग़लत लगे तो उसे बदलकर 🔄 दबाएँ`}
+ catch(e){$('m2').innerHTML='<span class="err">'+(typeof e=='string'?e:'गड़बड़ हुई')+', दोबारा दबाएँ।</span>'}$('g2').disabled=false}
+$('cs').onchange=()=>{$('a2').playbackRate=+$('cs').value};$('pin').value=localStorage.pin||'';findSrv();
 const HV=[
 ['e','hi-IN-SwaraNeural','स्वरा','F','साफ़, मधुर हिंदी'],['e','hi-IN-MadhurNeural','मधुर','M','साफ़, सधी हिंदी'],
 ['p','bachchi','पिंकी','F','बच्ची जैसी',{v:'hi-IN-SwaraNeural',p:30,r:8}],['p','ladka','रोहन','M','युवा लड़का',{v:'hi-IN-MadhurNeural',p:14,r:6}],
