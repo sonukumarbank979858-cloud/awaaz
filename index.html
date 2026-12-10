@@ -104,7 +104,8 @@ async function findSrv(){try{const r=await fetch('https://ntfy.sh/awaaz-693d5791
 function split2(t,n=150){t=t.replace(/\s+/g,' ').trim();const ps=t.split(/(?<=[।!?.|])\s+/);const o=[];let c='';
  for(let p of ps){while(p.length>n){let k=p.lastIndexOf(' ',n);if(k<40)k=n;if(c){o.push(c);c=''}o.push(p.slice(0,k));p=p.slice(k).trim()}
  if((c+' '+p).trim().length<=n)c=(c+' '+p).trim();else{if(c)o.push(c);c=p}}if(c)o.push(c);return o}
-async function one2(i){for(let a=0;a<2;a++){try{const r=await fetch(SV+'/tts',J({text:ST[i],pin:$('pin').value.trim()}));if(r.status==403)throw 'PIN ग़लत है';if(r.ok){SB[i]=await r.arrayBuffer();return}}catch(e){}}throw 'वाक्य '+(i+1)+' नहीं बना'}
+let LE='';
+async function one2(i){LE='';for(let a=0;a<3;a++){try{const r=await fetch(SV+'/tts',J({text:ST[i].replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}]/gu,''),pin:$('pin').value.trim()}));if(r.status==403)throw 'PIN';if(r.ok){SB[i]=await r.arrayBuffer();return}LE='सर्वर '+r.status}catch(e){if(e=='PIN')throw 'PIN ग़लत है (सही PIN डालें)';LE='नेटवर्क: '+(e&&e.message||e)}await new Promise(z=>setTimeout(z,3000))}throw 'वाक्य '+(i+1)+' नहीं बना ('+LE+')'}
 function join2(){const u=URL.createObjectURL(new Blob(SB.filter(Boolean),{type:'audio/mpeg'}));$('a2').src=u;$('a2').playbackRate=+$('cs').value;$('a2').hidden=false;$('d2').href=u;$('d2').style.display='block'}
 function draw2(){$('ed2').innerHTML=ST.map((t,i)=>`<div class="card" style="padding:8px;margin:8px 0"><textarea id="s2_${i}" style="min-height:60px">${t.replace(/</g,'&lt;')}</textarea><button onclick="pl2(${i})">▶ सुनें</button> <button onclick="re2(${i})">🔄 बदलकर दोबारा बनाएँ</button> <span id="q2_${i}" class="small"></span></div>`).join('')}
 function pl2(i){if(!SB[i])return;const a=new Audio(URL.createObjectURL(new Blob([SB[i]],{type:'audio/mpeg'})));a.playbackRate=+$('cs').value;a.play()}
@@ -112,7 +113,7 @@ async function re2(i){ST[i]=$('s2_'+i).value.trim();$('q2_'+i).textContent='ब�
 async function gen2(){const t=$('tx2').value.trim();if(!t){$('m2').textContent='पहले टेक्स्ट लिखें।';return}
  if(!$('pin').value.trim()){$('m2').textContent='PIN डालें।';return}localStorage.pin=$('pin').value.trim();if(!SV)await findSrv();if(!SV){$('m2').innerHTML='<span class="err">सर्वर बंद है।</span>';return}
  $('g2').disabled=true;ST=split2(t);SB=[];draw2();const t0=Date.now();
- try{for(let i=0;i<ST.length;i++){$('m2').textContent=`बन रहा है… ${i+1}/${ST.length}`;await one2(i);$('q2_'+i).textContent='✅'}
+ try{for(let i=0;i<ST.length;i++){$('m2').textContent=`बन रहा है… ${i+1}/${ST.length}`;try{await one2(i);$('q2_'+i).textContent='✅'}catch(e){if(String(e).startsWith('PIN'))throw e;$('q2_'+i).textContent='❌ '+e+' · 🔄 दबाएँ'}}
  join2();$('a2').play();$('m2').textContent=`✅ तैयार (${Math.round((Date.now()-t0)/1000)} सेकंड) · कोई वाक्य ग़लत लगे तो उसे बदलकर 🔄 दबाएँ`}
  catch(e){$('m2').innerHTML='<span class="err">'+(typeof e=='string'?e:'गड़बड़ हुई')+', दोबारा दबाएँ।</span>'}$('g2').disabled=false}
 $('cs').onchange=()=>{$('a2').playbackRate=+$('cs').value};$('pin').value=localStorage.pin||'';findSrv();
