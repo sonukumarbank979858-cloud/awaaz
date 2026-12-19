@@ -41,7 +41,7 @@ audio{width:100%;margin-top:12px}.dl{display:none;margin-top:8px;text-align:cent
 </style></head><body>
 <header><h1>🎙️ आवाज़</h1><p>140+ भाषाएँ · 500+ आवाज़ें सुनकर चुनें · मुफ़्त डाउनलोड · सोनू की आवाज़</p></header>
 <main>
-<div class="tabs"><button id="tb3" class="on" onclick="tab(3)">🔊 आवाज़ें (140+ भाषाएँ)</button><button id="tb4" onclick="tab(4)">🎧 Chirp HD (लंबा ऑडियो)</button><button id="tb5" onclick="tab(5)">🌊 WaveNet (40 लाख)</button><button id="tb6" onclick="tab(6)">🧠 Neural2 (10 लाख)</button><button id="tb7" onclick="tab(7)">🟦 Edge TTS (असीमित)</button><button id="tb2" onclick="tab(2)">🧑 सोनू</button></div>
+<div class="tabs"><button id="tb3" class="on" onclick="tab(3)">🔊 आवाज़ें (140+ भाषाएँ)</button><button id="tb4" onclick="tab(4)">🎧 Chirp HD (लंबा ऑडियो)</button><button id="tb5" onclick="tab(5)">🌊 WaveNet (40 लाख)</button><button id="tb6" onclick="tab(6)">🧠 Neural2 (10 लाख)</button><button id="tb2" onclick="tab(2)">🧑 सोनू</button></div>
 
 <section id="t1" hidden><div class="card">
 <textarea id="tx" maxlength="5000" placeholder="यहाँ अपना टेक्स्ट लिखें या पेस्ट करें…"></textarea><div class="cnt"><span id="n">0</span> / 5000</div>
@@ -89,24 +89,12 @@ audio{width:100%;margin-top:12px}.dl{display:none;margin-top:8px;text-align:cent
 <audio id="a4" controls hidden></audio><a class="dl" id="d4" download="awaaz-chirp-hd.mp3">⬇️ पूरा MP3 डाउनलोड</a>
 <p class="small" id="ft4">हर महीने 9,50,000 अक्षर मुफ़्त (Google की मुफ़्त सीमा के अंदर) · रोज़ 3,00,000 तक · सीमा पूरी होते ही अपने-आप रुक जाता है, कोई पैसा नहीं कटता। बनते समय पेज खुला रखें।</p>
 </div></section>
-<section id="t7" hidden><div class="card">
-<p class="small">🟦 Microsoft Edge TTS — कोई कुंजी नहीं, कोई महीने की सीमा नहीं · लंबा टेक्स्ट अपने-आप हिस्सों में बँटकर एक MP3 बनता है · एक बार में 3,00,000 अक्षर तक</p>
-<textarea id="tx7" maxlength="300000" placeholder="यहाँ लंबा टेक्स्ट लिखें या पेस्ट करें…"></textarea><div class="cnt"><a href="#" onclick="$('tx7').value='';up7();return false" style="float:left;color:#b91c1c">✖ मिटाएँ</a><span id="n7">0</span> / 3,00,000</div>
-<div class="row"><div><label>आवाज़</label><select id="vc7"><option value="hi-IN-MadhurNeural">👨 मधुर (hi-IN-MadhurNeural)</option><option value="hi-IN-SwaraNeural">👩 स्वरा (hi-IN-SwaraNeural)</option></select></div>
-<div><label>रफ़्तार</label><select id="sp7"><option value="-20">बहुत धीमी</option><option value="-10">धीमी</option><option value="0" selected>सामान्य</option><option value="10">थोड़ी तेज़</option><option value="25">तेज़</option><option value="50">बहुत तेज़</option></select></div></div>
-<button type="button" class="go" style="background:#ece6fb;color:var(--a);margin-top:10px;padding:10px" onclick="smp7()">▶ इस आवाज़ का नमूना सुनें</button>
-<button class="go" id="g7" onclick="gen7()">🟦 लंबा ऑडियो बनाएँ</button>
-<div class="msg" id="m7"></div><div id="pg7" style="display:none;height:10px;background:#ece6fb;border-radius:6px;margin-top:8px;overflow:hidden"><div id="pb7" style="height:100%;width:0;background:linear-gradient(120deg,var(--a),var(--b))"></div></div>
-<button class="go" id="r7" style="display:none" onclick="gen7(1)">↻ जहाँ रुका, वहीं से आगे बनाएँ</button>
-<audio id="a7" controls hidden></audio><a class="dl" id="d7" download="awaaz-edge.mp3">⬇️ पूरा MP3 डाउनलोड</a>
-<p class="small">⚠️ Edge TTS Microsoft की अनौपचारिक सेवा है, कभी भी बंद हो सकती है। ऐसा हो तो Neural2 या WaveNet टैब से बनाएँ (बैकअप)। ध्यान दें: Arjun आवाज़ Edge में उपलब्ध नहीं है, सिर्फ़ मधुर और स्वरा। बनते समय पेज खुला रखें।</p>
-</div></section>
 </main>
 <script>
 const API="https://sonu-awaaz.vercel.app/api";
 const J=o=>({method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)});
 const $=i=>document.getElementById(i);
-function tab(n){const s=(n==5||n==6)?4:n;[1,2,3,4,7].forEach(i=>{const t=$('t'+i),b=$('tb'+i);if(t)t.hidden=s!=i;if(b)b.className=n==i?'on':''});$('tb5').className=n==5?'on':'';$('tb6').className=n==6?'on':'';if(s==4&&typeof mode4=='function')mode4(n==5?'wn':n==6?'n2':'ch')}
+function tab(n){const s=(n==5||n==6)?4:n;[1,2,3,4].forEach(i=>{const t=$('t'+i),b=$('tb'+i);if(t)t.hidden=s!=i;if(b)b.className=n==i?'on':''});$('tb5').className=n==5?'on':'';$('tb6').className=n==6?'on':'';if(s==4&&typeof mode4=='function')mode4(n==5?'wn':n==6?'n2':'ch')}
 $('tx').oninput=()=>$('n').textContent=$('tx').value.length;$('tx2').oninput=()=>$('n2').textContent=$('tx2').value.length;
 ['rate','pitch','vol'].forEach((k,i)=>$(k).oninput=()=>$(['rv','pv','vv'][i]).textContent=$(k).value);
 const LN={hi:'हिंदी',en:'English',bn:'বাংলা',ta:'தமிழ்',te:'తెలుగు',mr:'मराठी',gu:'ગુજરાતી',kn:'ಕನ್ನಡ',ml:'മലയാളം',ur:'اردو',pa:'ਪੰਜਾਬੀ',ne:'नेपाली'};
@@ -271,28 +259,5 @@ async function gen4(resume){const t=$('tx4').value.trim();if(!t){$('m4').textCon
  $('d4').download='awaaz-'+v.split('-').slice(2).join('-')+'-'+new Date().toISOString().slice(0,10)+'.mp3';
  $('m4').textContent=(MODE=='n2'?'🧠 Neural2 · ':'')+(FBW&&MODE=='ch'?'(Chirp सीमा पूरी — कुछ/सभी भाग WaveNet से) ':'')+`✅ तैयार! ${CP.length} भाग · ${(blob.size/1048576).toFixed(1)} MB · ${Math.round((Date.now()-t0)/1000)} सेकंड में बना`;$('g4').disabled=false}
 
-// ===== 🟦 Edge TTS (लंबा ऑडियो) — same Vercel edge-tts API, no key =====
-let EB=[],EP=[],EK='';
-function up7(){const L=$('tx7').value.length;$('n7').textContent=INR(L)+(L>1500?' · लगभग '+(L>56000?(L/56000).toFixed(1)+' घंटे':Math.round(L/930)+' मिनट'):'')}
-$('tx7').oninput=up7;
-async function one7(i,v,sp){let le='';for(let a=0;a<5;a++){if(a)await new Promise(z=>setTimeout(z,2500*a));
- try{const r=await fetch(API+'/tts',J({text:EP[i],voice:v,rate:sp,pitch:'0',volume:'0'}));
-  if(r.ok&&(r.headers.get('content-type')||'').includes('audio')){EB[i]=await r.arrayBuffer();return}le='सर्वर '+r.status}catch(e){le='नेटवर्क'}}
- throw 'भाग '+(i+1)+' नहीं बना ('+le+')'}
-async function smp7(){try{const r=await fetch(API+'/tts',J({text:SS.hi,voice:$('vc7').value,rate:$('sp7').value,pitch:'0',volume:'0'}));if(!r.ok)throw r.status;
- new Audio(URL.createObjectURL(await r.blob())).play()}catch(e){$('m7').innerHTML='<span class="err">नमूना नहीं बना — सर्वर जाग रहा हो सकता है, 1 मिनट बाद दोबारा दबाएँ।</span>'}}
-async function gen7(resume){const t=$('tx7').value.trim();if(!t){$('m7').textContent='पहले टेक्स्ट लिखें।';return}
- const v=$('vc7').value,sp=$('sp7').value,key=v+'|'+sp+'|'+t;
- if(!resume||key!==EK){EP=split4(t,1500,6000);EB=new Array(EP.length);EK=key}
- $('g7').disabled=true;$('r7').style.display='none';$('a7').pause();$('a7').hidden=true;$('d7').style.display='none';
- let wl=null;try{wl=await navigator.wakeLock.request('screen')}catch(e){}
- $('pg7').style.display='block';const t0=Date.now();let done=EB.filter(Boolean).length,nx=0,err=null;
- const draw=()=>{$('m7').textContent=`बन रहा है… भाग ${done}/${EP.length} (${Math.round(done*100/EP.length)}%) · पेज खुला रखें`;$('pb7').style.width=(done*100/EP.length)+'%'};draw();
- await Promise.all([0,1,2].map(async()=>{while(!err&&nx<EP.length){const i=nx++;if(EB[i])continue;try{await one7(i,v,sp);done++;draw()}catch(e){err=err||e}}}));
- try{wl&&wl.release()}catch(e){}
- if(err){$('m7').innerHTML='<span class="err">'+err+' · '+done+'/'+EP.length+' भाग बने। Edge अभी बंद हो सकता है — थोड़ी देर बाद "आगे बनाएँ" दबाएँ या Neural2/WaveNet टैब इस्तेमाल करें।</span>';$('r7').style.display='block';$('g7').disabled=false;return}
- const blob=new Blob(EB,{type:'audio/mpeg'});const u=URL.createObjectURL(blob);$('a7').src=u;$('a7').hidden=false;$('d7').href=u;$('d7').style.display='block';
- $('d7').download='awaaz-edge-'+v.split('-')[2].replace('Neural','')+'-'+new Date().toISOString().slice(0,10)+'.mp3';
- $('m7').textContent=`✅ तैयार! ${EP.length} भाग · ${(blob.size/1048576).toFixed(1)} MB · ${Math.round((Date.now()-t0)/1000)} सेकंड में बना`;$('g7').disabled=false}
 init4();
 </script></body></html>
