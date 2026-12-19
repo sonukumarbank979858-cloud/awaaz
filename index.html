@@ -54,7 +54,7 @@ audio{width:100%;margin-top:12px}.dl{display:none;margin-top:8px;text-align:cent
 </div></section>
 
 <section id="t3"><div class="card">
-<textarea id="tx3" maxlength="10000" placeholder="यहाँ टेक्स्ट लिखें या पेस्ट करें…"></textarea><div class="cnt"><a href="#" onclick="$('tx3').value='';$('n3').textContent=0;return false" style="float:left;color:#b91c1c">✖ मिटाएँ</a><span id="n3">0</span> / 10000</div>
+<textarea id="tx3" maxlength="400000" placeholder="यहाँ टेक्स्ट लिखें या पेस्ट करें…"></textarea><div class="cnt"><a href="#" onclick="$('tx3').value='';$('n3').textContent=0;return false" style="float:left;color:#b91c1c">✖ मिटाएँ</a><span id="n3">0</span> / 4,00,000 <small>(⚡ आवाज़ में; ⭐ में 10,000)</small></div>
 <label>भाषा</label><select id="lg3"></select>
 <label>आवाज़ · <span id="vcount"></span></label>
 <div class="vsel"><button type="button" class="vbtn" id="vbtn" onclick="tgV()"><span id="vcur"></span><span class="car">⌄</span></button>
@@ -163,13 +163,14 @@ async function init3(){try{EV=await (await fetch(API+'/voices')).json()}catch(e)
  $('lg3').innerHTML=locs.map(l=>`<option value="${l}">${nm(l)} (${l})</option>`).join('');$('lg3').value='hi-IN';drawV()}
 $('lg3').onchange=()=>{L3=$('lg3').value;SEL=null;drawV();$('vpop').hidden=false};
 $('rate3').oninput=()=>$('rv3').textContent=$('rate3').value;$('pitch3').oninput=()=>$('pv3').textContent=$('pitch3').value;$('vol3').oninput=()=>$('vv3').textContent=$('vol3').value;
-$('tx3').oninput=()=>$('n3').textContent=$('tx3').value.length;init3();
+$('tx3').oninput=()=>{const L=$('tx3').value.length;$('n3').textContent=L.toLocaleString('en-IN')+(L>2000?' · लगभग '+Math.round(L/570)+' मिनट':'')};init3();
 function chunks(t,n){const out=[];let cur='';for(const p of t.split(/(?<=[।.!?\n])\s*/)){if((cur+' '+p).length>n&&cur){out.push(cur);cur=''}if(p.length>n){for(let i=0;i<p.length;i+=n)out.push(p.slice(i,i+n))}else cur=cur?cur+' '+p:p}if(cur)out.push(cur);return out}
 function joinWav(bufs){const pcm=bufs.map(b=>new Uint8Array(b).slice(44));const len=pcm.reduce((a,b)=>a+b.length,0);const h=new Uint8Array(bufs[0].slice(0,44));const dv=new DataView(h.buffer);dv.setUint32(4,36+len,true);dv.setUint32(40,len,true);return new Blob([h,...pcm],{type:'audio/wav'})}
 async function gen3(){const t=$('tx3').value.trim();if(!t){$('m3').textContent='पहले टेक्स्ट लिखें।';return}
  $('a3').pause();$('a3').hidden=true;$('d3').style.display='none';$('g3').disabled=true;
+ if(SEL[0]=='g'&&t.length>10000){$('m3').innerHTML='<span class="err">⭐ आवाज़ में एक बार में 10,000 अक्षर तक। लंबे ऑडियो के लिए ⚡ आवाज़ (जैसे Madhur/Swara) चुनें।</span>';$('g3').disabled=false;return}
  const isG=SEL[0]=='g',parts=chunks(t,isG?900:1400);let FB=0;const bufs=[];
- try{if(!isG){let done=0;const o=SEL[0]=='p'?SEL[5]:{v:SEL[1],p:0,r:0};const one=async k=>{for(let a=0;a<3;a++){const r=await fetch(API+'/tts',J({text:parts[k],voice:o.v,pitch:(+o.p)+(+$('pitch3').value),rate:(+o.r)+(+$('rate3').value),volume:$('vol3').value}));if(r.ok){bufs[k]=await r.arrayBuffer();$('m3').textContent='बन रहा है… '+(++done)+'/'+parts.length;return}}throw 0};
+ try{if(!isG){let done=0;const o=SEL[0]=='p'?SEL[5]:{v:SEL[1],p:0,r:0};const one=async k=>{for(let a=0;a<8;a++){if(a)await new Promise(z=>setTimeout(z,1500*a));let r;try{r=await fetch(API+'/tts',J({text:parts[k],voice:o.v,pitch:(+o.p)+(+$('pitch3').value),rate:(+o.r)+(+$('rate3').value),volume:$('vol3').value}))}catch(_){continue}if(r.ok){bufs[k]=await r.arrayBuffer();++done;$('m3').textContent='बन रहा है… '+done+'/'+parts.length+' भाग ('+Math.round(done*100/parts.length)+'%)'+(parts.length>8?' · पेज खुला रखें':'');return}}throw 0};
   let nx=0;await Promise.all([0,1,2,3].map(async()=>{while(nx<parts.length)await one(nx++)}))}
  else for(let k=0;k<parts.length;k++){$('m3').textContent='बन रहा है… '+(parts.length>1?'(भाग '+(k+1)+'/'+parts.length+') ':'')+(isG?'⭐ में थोड़ा समय लगता है':'');let r;
   if(isG&&!FB){r=await fetch(API+'/gemini',J({text:parts[k],voice:SEL[1],style:$('gs').value}));if(!r.ok&&k==0)FB=1;else if(!r.ok)throw 0}
