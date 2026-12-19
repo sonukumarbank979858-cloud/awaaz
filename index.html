@@ -41,7 +41,7 @@ audio{width:100%;margin-top:12px}.dl{display:none;margin-top:8px;text-align:cent
 </style></head><body>
 <header><h1>🎙️ आवाज़</h1><p>140+ भाषाएँ · 500+ आवाज़ें सुनकर चुनें · मुफ़्त डाउनलोड · सोनू की आवाज़</p></header>
 <main>
-<div class="tabs"><button id="tb3" class="on" onclick="tab(3)">🔊 आवाज़ें (140+ भाषाएँ)</button><button id="tb4" onclick="tab(4)">🎧 Chirp HD (लंबा ऑडियो)</button><button id="tb5" onclick="tab(5)">🌊 WaveNet (40 लाख)</button><button id="tb6" onclick="tab(6)">🧠 Neural2 (10 लाख)</button><button id="tb2" onclick="tab(2)">🧑 सोनू</button></div>
+<div class="tabs"><button id="tb3" class="on" onclick="tab(3)">🔊 आवाज़ें (140+ भाषाएँ)</button><button id="tb4" onclick="tab(4)">🎧 Chirp HD (लंबा ऑडियो)</button><button id="tb5" onclick="tab(5)">🌊 WaveNet + Standard (40 लाख)</button><button id="tb6" onclick="tab(6)">🧠 Neural2 (10 लाख)</button><button id="tb2" onclick="tab(2)">🧑 सोनू</button></div>
 
 <section id="t1" hidden><div class="card">
 <textarea id="tx" maxlength="5000" placeholder="यहाँ अपना टेक्स्ट लिखें या पेस्ट करें…"></textarea><div class="cnt"><span id="n">0</span> / 5000</div>
@@ -202,7 +202,7 @@ loadVoices();
 const CH="https://rypdlwistramwltrekgt.supabase.co/functions/v1/chirp";
 let CV=[],CB=[],CP=[],CK='',MODE='ch',CVC=null,CVW=null,FBW=0;const INR=n=>Number(n).toLocaleString('en-IN');
 const CN={};HV.filter(h=>h[0]=='g').forEach(h=>CN[h[1]]=[h[2],h[4]]);
-const HD4={n2:'🧠 Google Neural2 — साफ़, स्वाभाविक हिंदी · 4 आवाज़ें (Neural2-A, B, C, D) · घंटों लंबा ऑडियो एक MP3 में · एक बार में 3,00,000 अक्षर तक',ch:$('hd4').innerHTML,wn:'🌊 Google WaveNet — साफ़ आवाज़, हर महीने 40 लाख अक्षर तक मुफ़्त · घंटों लंबा ऑडियो एक MP3 में · एक बार में 3,00,000 अक्षर तक'};
+const HD4={n2:'🧠 Google Neural2 — साफ़, स्वाभाविक हिंदी · 4 आवाज़ें (Neural2-A, B, C, D) · घंटों लंबा ऑडियो एक MP3 में · एक बार में 3,00,000 अक्षर तक',ch:$('hd4').innerHTML,wn:'🌊 Google WaveNet + Standard — दोनों तरह की आवाज़ें (Wavenet-A… और Standard-A…), दोनों की साझा मुफ़्त सीमा, हर महीने 40 लाख अक्षर तक मुफ़्त · घंटों लंबा ऑडियो एक MP3 में · एक बार में 3,00,000 अक्षर तक'};
 const FT4={n2:'हर महीने 10 लाख अक्षर मुफ़्त (Google Neural2 की मुफ़्त सीमा, लगभग 18 घंटे) · रोज़ 3,00,000 तक · 9,50,000 अक्षर/महीना पर अपने-आप रुक जाता है, कोई पैसा नहीं कटता · वही Google कुंजी और PIN। बनते समय पेज खुला रखें।',ch:$('ft4').innerHTML+' Chirp की सीमा पूरी होते ही अपने-आप WaveNet आवाज़ से बनेगा।',wn:'हर महीने 39,00,000 अक्षर मुफ़्त (Google की 40 लाख मुफ़्त सीमा के अंदर) · रोज़ 10,00,000 तक · सीमा पूरी होते ही अपने-आप रुक जाता है, कोई पैसा नहीं कटता। बनते समय पेज खुला रखें।'};
 async function mode4(m){if(m==MODE&&CV.length)return;MODE=m;CK='';$('hd4').innerHTML=HD4[m];$('ft4').innerHTML=FT4[m];await init4();st4()}
 const N2V=[{id:'hi-IN-Neural2-A',lang:'hi-IN',g:'F'},{id:'hi-IN-Neural2-B',lang:'hi-IN',g:'M'},{id:'hi-IN-Neural2-C',lang:'hi-IN',g:'M'},{id:'hi-IN-Neural2-D',lang:'hi-IN',g:'F'}];
@@ -210,7 +210,7 @@ async function init4(){try{if(MODE=='n2')CV=N2V;else if(MODE=='wn')CV=CVW||(CVW=
  const dn=new Intl.DisplayNames(['hi'],{type:'language'});const nm=l=>{try{return dn.of(l)}catch(e){return l}};
  const ls=[...new Set(CV.map(v=>v.lang))].sort((a,b)=>(b=='hi-IN')-(a=='hi-IN')||(b=='en-IN')-(a=='en-IN')||(b.endsWith('-IN'))-(a.endsWith('-IN'))||nm(a).localeCompare(nm(b),'hi'));
  $('lg4').innerHTML=ls.map(l=>`<option value="${l}">${nm(l)} (${l})</option>`).join('');$('lg4').value='hi-IN';fill4()}
-function fill4(){const l=$('lg4').value;const vs=CV.filter(v=>v.lang==l).sort((a,b)=>(a.g>b.g?1:a.g<b.g?-1:0));
+function fill4(){const l=$('lg4').value;const vs=CV.filter(v=>v.lang==l).sort((a,b)=>(a.id.includes('-Standard-')-b.id.includes('-Standard-'))||(a.g>b.g?1:a.g<b.g?-1:0));
  $('vc4').innerHTML=vs.map(v=>{if(MODE!='ch'){const s=v.id.split('-').slice(2).join('-');return `<option value="${v.id}">${v.g=='F'?'👩 महिला':'👨 पुरुष'} · ${s}</option>`}const s=v.id.split('-HD-')[1];const h=CN[s];return `<option value="${v.id}">${v.g=='F'?'👩':'👨'} ${h?h[0]+' · '+h[1]:s} (${s})</option>`}).join('');
  const k=vs.find(v=>v.id.endsWith('-Kore'));if(k)$('vc4').value=k.id}
 $('lg4').onchange=fill4;
