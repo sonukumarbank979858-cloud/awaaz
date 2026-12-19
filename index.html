@@ -41,7 +41,7 @@ audio{width:100%;margin-top:12px}.dl{display:none;margin-top:8px;text-align:cent
 </style></head><body>
 <header><h1>🎙️ आवाज़</h1><p>140+ भाषाएँ · 500+ आवाज़ें सुनकर चुनें · मुफ़्त डाउनलोड · सोनू की आवाज़</p></header>
 <main>
-<div class="tabs"><button id="tb3" class="on" onclick="tab(3)">🔊 आवाज़ें (140+ भाषाएँ)</button><button id="tb4" onclick="tab(4)">🎧 Chirp HD (लंबा ऑडियो)</button><button id="tb5" onclick="tab(5)">🌊 WaveNet + Standard (40 लाख)</button><button id="tb6" onclick="tab(6)">🧠 Neural2 (10 लाख)</button><button id="tb2" onclick="tab(2)">🧑 सोनू</button></div>
+<div class="tabs"><button id="tb3" class="on" onclick="tab(3)">🔊 आवाज़ें (140+ भाषाएँ)</button><button id="tb4" onclick="tab(4)">🎧 Chirp HD (लंबा ऑडियो)</button><button id="tb5" onclick="tab(5)">🌊 WaveNet + Standard (40 लाख)</button><button id="tb6" onclick="tab(6)">🧠 Neural2 (10 लाख)</button><button id="tb8" onclick="tab(8)">🟠 Polly काजल</button><button id="tb2" onclick="tab(2)">🧑 सोनू</button></div>
 
 <section id="t1" hidden><div class="card">
 <textarea id="tx" maxlength="5000" placeholder="यहाँ अपना टेक्स्ट लिखें या पेस्ट करें…"></textarea><div class="cnt"><span id="n">0</span> / 5000</div>
@@ -94,7 +94,7 @@ audio{width:100%;margin-top:12px}.dl{display:none;margin-top:8px;text-align:cent
 const API="https://sonu-awaaz.vercel.app/api";
 const J=o=>({method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)});
 const $=i=>document.getElementById(i);
-function tab(n){const s=(n==5||n==6)?4:n;[1,2,3,4].forEach(i=>{const t=$('t'+i),b=$('tb'+i);if(t)t.hidden=s!=i;if(b)b.className=n==i?'on':''});$('tb5').className=n==5?'on':'';$('tb6').className=n==6?'on':'';if(s==4&&typeof mode4=='function')mode4(n==5?'wn':n==6?'n2':'ch')}
+function tab(n){const s=(n==5||n==6||n==8)?4:n;[1,2,3,4].forEach(i=>{const t=$('t'+i),b=$('tb'+i);if(t)t.hidden=s!=i;if(b)b.className=n==i?'on':''});$('tb5').className=n==5?'on':'';$('tb6').className=n==6?'on':'';$('tb8').className=n==8?'on':'';if(s==4&&typeof mode4=='function')mode4(n==5?'wn':n==6?'n2':n==8?'pl':'ch')}
 $('tx').oninput=()=>$('n').textContent=$('tx').value.length;$('tx2').oninput=()=>$('n2').textContent=$('tx2').value.length;
 ['rate','pitch','vol'].forEach((k,i)=>$(k).oninput=()=>$(['rv','pv','vv'][i]).textContent=$(k).value);
 const LN={hi:'हिंदी',en:'English',bn:'বাংলা',ta:'தமிழ்',te:'తెలుగు',mr:'मराठी',gu:'ગુજરાતી',kn:'ಕನ್ನಡ',ml:'മലയാളം',ur:'اردو',pa:'ਪੰਜਾਬੀ',ne:'नेपाली'};
@@ -202,43 +202,45 @@ loadVoices();
 const CH="https://rypdlwistramwltrekgt.supabase.co/functions/v1/chirp";
 let CV=[],CB=[],CP=[],CK='',MODE='ch',CVC=null,CVW=null,FBW=0;const INR=n=>Number(n).toLocaleString('en-IN');
 const CN={};HV.filter(h=>h[0]=='g').forEach(h=>CN[h[1]]=[h[2],h[4]]);
-const HD4={n2:'🧠 Google Neural2 — साफ़, स्वाभाविक हिंदी · 4 आवाज़ें (Neural2-A, B, C, D) · घंटों लंबा ऑडियो एक MP3 में · एक बार में 3,00,000 अक्षर तक',ch:$('hd4').innerHTML,wn:'🌊 Google WaveNet + Standard — दोनों तरह की आवाज़ें (Wavenet-A… और Standard-A…), दोनों की साझा मुफ़्त सीमा, हर महीने 40 लाख अक्षर तक मुफ़्त · घंटों लंबा ऑडियो एक MP3 में · एक बार में 3,00,000 अक्षर तक'};
-const FT4={n2:'हर महीने 10 लाख अक्षर मुफ़्त (Google Neural2 की मुफ़्त सीमा, लगभग 18 घंटे) · रोज़ 3,00,000 तक · 9,50,000 अक्षर/महीना पर अपने-आप रुक जाता है, कोई पैसा नहीं कटता · वही Google कुंजी और PIN। बनते समय पेज खुला रखें।',ch:$('ft4').innerHTML+' Chirp की सीमा पूरी होते ही अपने-आप WaveNet आवाज़ से बनेगा।',wn:'हर महीने 39,00,000 अक्षर मुफ़्त (Google की 40 लाख मुफ़्त सीमा के अंदर) · रोज़ 10,00,000 तक · सीमा पूरी होते ही अपने-आप रुक जाता है, कोई पैसा नहीं कटता। बनते समय पेज खुला रखें।'};
+const PL="https://rypdlwistramwltrekgt.supabase.co/functions/v1/polly";const EPT=()=>MODE=='pl'?PL:CH;
+const HD4={pl:'🟠 Amazon Polly Neural — काजल, इंसानी जैसी हिंदी आवाज़ · घंटों लंबा ऑडियो एक MP3 में · एक बार में 3,00,000 अक्षर तक',n2:'🧠 Google Neural2 — साफ़, स्वाभाविक हिंदी · 4 आवाज़ें (Neural2-A, B, C, D) · घंटों लंबा ऑडियो एक MP3 में · एक बार में 3,00,000 अक्षर तक',ch:$('hd4').innerHTML,wn:'🌊 Google WaveNet + Standard — दोनों तरह की आवाज़ें (Wavenet-A… और Standard-A…), दोनों की साझा मुफ़्त सीमा, हर महीने 40 लाख अक्षर तक मुफ़्त · घंटों लंबा ऑडियो एक MP3 में · एक बार में 3,00,000 अक्षर तक'};
+const FT4={pl:'हर महीने 9,50,000 अक्षर तक (AWS की 10 लाख मुफ़्त सीमा के अंदर, लगभग 17 घंटे) · रोज़ 3,00,000 तक · सीमा पूरी होते ही अपने-आप रुक जाता है, कोई पैसा नहीं कटता · वही PIN। बनते समय पेज खुला रखें।',n2:'हर महीने 10 लाख अक्षर मुफ़्त (Google Neural2 की मुफ़्त सीमा, लगभग 18 घंटे) · रोज़ 3,00,000 तक · 9,50,000 अक्षर/महीना पर अपने-आप रुक जाता है, कोई पैसा नहीं कटता · वही Google कुंजी और PIN। बनते समय पेज खुला रखें।',ch:$('ft4').innerHTML+' Chirp की सीमा पूरी होते ही अपने-आप WaveNet आवाज़ से बनेगा।',wn:'हर महीने 39,00,000 अक्षर मुफ़्त (Google की 40 लाख मुफ़्त सीमा के अंदर) · रोज़ 10,00,000 तक · सीमा पूरी होते ही अपने-आप रुक जाता है, कोई पैसा नहीं कटता। बनते समय पेज खुला रखें।'};
 async function mode4(m){if(m==MODE&&CV.length)return;MODE=m;CK='';$('hd4').innerHTML=HD4[m];$('ft4').innerHTML=FT4[m];await init4();st4()}
 const N2V=[{id:'hi-IN-Neural2-A',lang:'hi-IN',g:'F'},{id:'hi-IN-Neural2-B',lang:'hi-IN',g:'M'},{id:'hi-IN-Neural2-C',lang:'hi-IN',g:'M'},{id:'hi-IN-Neural2-D',lang:'hi-IN',g:'F'}];
-async function init4(){try{if(MODE=='n2')CV=N2V;else if(MODE=='wn')CV=CVW||(CVW=await (await fetch(CH+'?action=voices&kind=wavenet')).json());else CV=CVC||(CVC=await (await fetch(CH)).json())}catch(e){CV=[]}
+async function init4(){try{if(MODE=='pl')CV=[{id:'Kajal',lang:'hi-IN',g:'F'}];else if(MODE=='n2')CV=N2V;else if(MODE=='wn')CV=CVW||(CVW=await (await fetch(CH+'?action=voices&kind=wavenet')).json());else CV=CVC||(CVC=await (await fetch(CH)).json())}catch(e){CV=[]}
  const dn=new Intl.DisplayNames(['hi'],{type:'language'});const nm=l=>{try{return dn.of(l)}catch(e){return l}};
  const ls=[...new Set(CV.map(v=>v.lang))].sort((a,b)=>(b=='hi-IN')-(a=='hi-IN')||(b=='en-IN')-(a=='en-IN')||(b.endsWith('-IN'))-(a.endsWith('-IN'))||nm(a).localeCompare(nm(b),'hi'));
  $('lg4').innerHTML=ls.map(l=>`<option value="${l}">${nm(l)} (${l})</option>`).join('');$('lg4').value='hi-IN';fill4()}
 function fill4(){const l=$('lg4').value;const vs=CV.filter(v=>v.lang==l).sort((a,b)=>(a.id.includes('-Standard-')-b.id.includes('-Standard-'))||(a.g>b.g?1:a.g<b.g?-1:0));
- $('vc4').innerHTML=vs.map(v=>{if(MODE!='ch'){const s=v.id.split('-').slice(2).join('-');return `<option value="${v.id}">${v.g=='F'?'👩 महिला':'👨 पुरुष'} · ${s}</option>`}const s=v.id.split('-HD-')[1];const h=CN[s];return `<option value="${v.id}">${v.g=='F'?'👩':'👨'} ${h?h[0]+' · '+h[1]:s} (${s})</option>`}).join('');
+ $('vc4').innerHTML=vs.map(v=>{if(MODE=='pl')return `<option value="${v.id}">👩 काजल (Polly Neural)</option>`;if(MODE!='ch'){const s=v.id.split('-').slice(2).join('-');return `<option value="${v.id}">${v.g=='F'?'👩 महिला':'👨 पुरुष'} · ${s}</option>`}const s=v.id.split('-HD-')[1];const h=CN[s];return `<option value="${v.id}">${v.g=='F'?'👩':'👨'} ${h?h[0]+' · '+h[1]:s} (${s})</option>`}).join('');
  const k=vs.find(v=>v.id.endsWith('-Kore'));if(k)$('vc4').value=k.id}
 $('lg4').onchange=fill4;
 function up4(){const L=$('tx4').value.length;$('n4').textContent=INR(L)+(L>1500?' · लगभग '+(L>56000?(L/56000).toFixed(1)+' घंटे':Math.round(L/930)+' मिनट'):'')}
 $('tx4').oninput=up4;$('pin4').value=localStorage.pin||'';
 function pin4(){return $('pin4').value.trim()}
-async function st4(){if(!pin4())return null;try{const r=await fetch(CH,J({action:'status',pin:pin4()}));const d=await r.json();
+async function st4(){if(!pin4())return null;try{const r=await fetch(EPT(),J({action:'status',pin:pin4()}));const d=await r.json();
  if(!r.ok){$('q4').innerHTML='<span class="err">'+(d.msg||'PIN ग़लत है।')+'</span>';return null}
  const w={month_left:d.wavenet_month_left??0,day_left:d.wavenet_day_left??0};
+ if(MODE=='pl'){$('q4').textContent='✅ Polly — इस महीने बचे: '+INR(d.month_left)+' अक्षर · आज बचे: '+INR(d.day_left);return {month_left:d.month_left,day_left:d.day_left}}
  if(MODE=='n2'){const n={month_left:d.neural2_month_left??0,day_left:d.neural2_day_left??0};$('q4').textContent='✅ Neural2 — इस महीने बचे: '+INR(n.month_left)+' अक्षर · आज बचे: '+INR(n.day_left);return n}
  if(MODE=='wn'){$('q4').textContent='✅ WaveNet — इस महीने बचे: '+INR(w.month_left)+' अक्षर · आज बचे: '+INR(w.day_left);return w}
  $('q4').textContent='✅ Chirp — इस महीने बचे: '+INR(d.month_left)+' · आज: '+INR(d.day_left)+' · WaveNet बैकअप: '+INR(w.month_left);
  return {month_left:d.month_left+w.month_left,day_left:Math.min(d.month_left,d.day_left)+Math.min(w.month_left,w.day_left)}}catch(e){$('q4').textContent='सर्वर से जुड़ नहीं पाए।';return null}}
 $('pin4').onchange=()=>{localStorage.pin=pin4();st4()};
 function sh4(m,dl,ml){if(ml!=null)$('q4').textContent='✅ '+(m?'WaveNet':'Chirp')+' — इस महीने बचे: '+INR(ml)+' अक्षर · आज बचे: '+INR(dl)}
-function sh4r(r){if(MODE=='n2'){$('q4').textContent='✅ Neural2 — इस महीने बचे: '+INR(r.headers.get('x-n2-month-left'))+' अक्षर · आज बचे: '+INR(r.headers.get('x-n2-day-left'));return}if((r.headers.get('x-voice-used')||'').includes('-Wavenet-')){if(MODE=='ch')FBW=1;sh4(1,r.headers.get('x-wn-day-left'),r.headers.get('x-wn-month-left'))}else sh4(0,r.headers.get('x-day-left'),r.headers.get('x-month-left'))}
+function sh4r(r){if(MODE=='pl'){$('q4').textContent='✅ Polly — इस महीने बचे: '+INR(r.headers.get('x-month-left'))+' अक्षर · आज बचे: '+INR(r.headers.get('x-day-left'));return}if(MODE=='n2'){$('q4').textContent='✅ Neural2 — इस महीने बचे: '+INR(r.headers.get('x-n2-month-left'))+' अक्षर · आज बचे: '+INR(r.headers.get('x-n2-day-left'));return}if((r.headers.get('x-voice-used')||'').includes('-Wavenet-')){if(MODE=='ch')FBW=1;sh4(1,r.headers.get('x-wn-day-left'),r.headers.get('x-wn-month-left'))}else sh4(0,r.headers.get('x-day-left'),r.headers.get('x-month-left'))}
 function split4(t,n=1100,B=3800){t=t.replace(/\r/g,'').replace(/[ \t]+/g,' ').replace(/\n{2,}/g,'\n').trim();const by=s=>new TextEncoder().encode(s).length;
  const ps=t.split(/(?<=[।॥.?!\n])\s*/).filter(x=>x.trim());const o=[];let c='';
  const push=p=>{while(p.length>n||by(p)>B){let k=p.lastIndexOf(',',n);if(k<n/3)k=p.lastIndexOf(' ',n);if(k<n/3)k=n;while(by(p.slice(0,k))>B)k=Math.floor(k*.8);o.push(p.slice(0,k).trim());p=p.slice(k).trim()}return p};
  for(let p of ps){p=p.trim();if(!p)continue;if(p.length>n||by(p)>B){if(c){o.push(c);c=''}p=push(p);if(!p)continue}
   const x=c?c+' '+p:p;if(x.length<=n&&by(x)<=B)c=x;else{if(c)o.push(c);c=p}}if(c)o.push(c);return o.filter(x=>/[\p{L}\p{N}]/u.test(x))}
 async function one4(i,v,sp){let le='';for(let a=0;a<5;a++){if(a)await new Promise(z=>setTimeout(z,2000*a));let r;
- try{r=await fetch(CH,J({action:'tts',pin:pin4(),voice:v,rate:sp,text:CP[i]}))}catch(e){le='नेटवर्क';continue}
+ try{r=await fetch(EPT(),J({action:'tts',pin:pin4(),voice:v,rate:sp,text:CP[i]}))}catch(e){le='नेटवर्क';continue}
  if(r.ok){CB[i]=await r.arrayBuffer();sh4r(r);return}
  let d={};try{d=await r.json()}catch(e){}if(r.status==403||r.status==429)throw 'STOP:'+(d.msg||'रुका');le='सर्वर '+r.status}
  throw 'भाग '+(i+1)+' नहीं बना ('+le+')'}
 async function smp4(){if(!pin4())return $('q4').textContent='🔒 पहले PIN डालें।';const v=$('vc4').value;const l=$('lg4').value.split('-')[0];
- try{const r=await fetch(CH,J({action:'tts',pin:pin4(),voice:v,rate:$('sp4').value,text:SS[l]||SS.en}));if(!r.ok){const d=await r.json();throw d.msg||'गड़बड़'}
+ try{const r=await fetch(EPT(),J({action:'tts',pin:pin4(),voice:v,rate:$('sp4').value,text:SS[l]||SS.en}));if(!r.ok){const d=await r.json();throw d.msg||'गड़बड़'}
  sh4r(r);const a=new Audio(URL.createObjectURL(await r.blob()));a.play()}catch(e){$('q4').innerHTML='<span class="err">नमूना नहीं बना: '+e+'</span>'}}
 async function gen4(resume){const t=$('tx4').value.trim();if(!t){$('m4').textContent='पहले टेक्स्ट लिखें।';return}
  if(!pin4()){$('m4').textContent='🔒 PIN डालें।';return}localStorage.pin=pin4();
@@ -255,8 +257,8 @@ async function gen4(resume){const t=$('tx4').value.trim();if(!t){$('m4').textCon
  try{wl&&wl.release()}catch(e){}
  if(err){const m=String(err).replace('STOP:','');$('m4').innerHTML='<span class="err">'+m+' · '+done+'/'+CP.length+' भाग बने।</span>';if(!String(err).startsWith('STOP:')||/सीमा/.test(m))$('r4').style.display='block';$('g4').disabled=false;st4();return}
  const blob=new Blob(CB,{type:'audio/mpeg'});const u=URL.createObjectURL(blob);$('a4').src=u;$('a4').hidden=false;$('d4').href=u;$('d4').style.display='block';
- $('d4').download='awaaz-'+v.split('-').slice(2).join('-')+'-'+new Date().toISOString().slice(0,10)+'.mp3';
- $('m4').textContent=(MODE=='n2'?'🧠 Neural2 · ':'')+(FBW&&MODE=='ch'?'(Chirp सीमा पूरी — कुछ/सभी भाग WaveNet से) ':'')+`✅ तैयार! ${CP.length} भाग · ${(blob.size/1048576).toFixed(1)} MB · ${Math.round((Date.now()-t0)/1000)} सेकंड में बना`;$('g4').disabled=false}
+ $('d4').download='awaaz-'+(MODE=='pl'?'polly-kajal':v.split('-').slice(2).join('-'))+'-'+new Date().toISOString().slice(0,10)+'.mp3';
+ $('m4').textContent=(MODE=='n2'?'🧠 Neural2 · ':MODE=='pl'?'🟠 Polly काजल · ':'')+(FBW&&MODE=='ch'?'(Chirp सीमा पूरी — कुछ/सभी भाग WaveNet से) ':'')+`✅ तैयार! ${CP.length} भाग · ${(blob.size/1048576).toFixed(1)} MB · ${Math.round((Date.now()-t0)/1000)} सेकंड में बना`;$('g4').disabled=false}
 
 init4();
 </script></body></html>
