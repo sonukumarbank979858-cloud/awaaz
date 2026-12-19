@@ -41,7 +41,7 @@ audio{width:100%;margin-top:12px}.dl{display:none;margin-top:8px;text-align:cent
 </style></head><body>
 <header><h1>🎙️ आवाज़</h1><p>140+ भाषाएँ · 500+ आवाज़ें सुनकर चुनें · मुफ़्त डाउनलोड · सोनू की आवाज़</p></header>
 <main>
-<div class="tabs"><button id="tb3" class="on" onclick="tab(3)">🔊 आवाज़ें (140+ भाषाएँ)</button><button id="tb4" onclick="tab(4)">🎧 Chirp HD (लंबा ऑडियो)</button><button id="tb5" onclick="tab(5)">🌊 WaveNet + Standard (40 लाख)</button><button id="tb6" onclick="tab(6)">🧠 Neural2 (10 लाख)</button><button id="tb8" onclick="tab(8)">🟠 Polly काजल</button><button id="tb2" onclick="tab(2)">🧑 सोनू</button></div>
+<div class="tabs"><button id="tb3" class="on" onclick="tab(3)">🔊 आवाज़ें (140+ भाषाएँ)</button><button id="tb4" onclick="tab(4)">🎧 Chirp HD (लंबा ऑडियो)</button><button id="tb5" onclick="tab(5)">🌊 WaveNet + Standard (40 लाख)</button><button id="tb6" onclick="tab(6)">🧠 Neural2 (10 लाख)</button><button id="tb8" onclick="tab(8)">🟠 Polly काजल</button><button id="tb9" onclick="tab(9)">🎵 Supertonic (असीमित)</button><button id="tb2" onclick="tab(2)">🧑 सोनू</button></div>
 
 <section id="t1" hidden><div class="card">
 <textarea id="tx" maxlength="5000" placeholder="यहाँ अपना टेक्स्ट लिखें या पेस्ट करें…"></textarea><div class="cnt"><span id="n">0</span> / 5000</div>
@@ -89,12 +89,25 @@ audio{width:100%;margin-top:12px}.dl{display:none;margin-top:8px;text-align:cent
 <audio id="a4" controls hidden></audio><a class="dl" id="d4" download="awaaz-chirp-hd.mp3">⬇️ पूरा MP3 डाउनलोड</a>
 <p class="small" id="ft4">हर महीने 9,50,000 अक्षर मुफ़्त (Google की मुफ़्त सीमा के अंदर) · रोज़ 3,00,000 तक · सीमा पूरी होते ही अपने-आप रुक जाता है, कोई पैसा नहीं कटता। बनते समय पेज खुला रखें।</p>
 </div></section>
+<section id="t9" hidden><div class="card">
+<p class="small">🎵 Supertonic 3 — आवाज़ आपके फ़ोन/कंप्यूटर में ही बनती है · कोई सर्वर नहीं, कोई PIN नहीं, कोई सीमा नहीं · पहली बार लगभग 400 MB मॉडल डाउनलोड होगा (Wi-Fi पर करें), फिर फ़ोन में सेव रहता है।</p>
+<textarea id="tx9" maxlength="300000" placeholder="यहाँ हिंदी टेक्स्ट लिखें या पेस्ट करें…" oninput="window.up9&&up9()"></textarea><div class="cnt"><a href="#" onclick="$('tx9').value='';window.up9&&up9();return false" style="float:left;color:#b91c1c">✖ मिटाएँ</a><span id="n9">0</span> / 3,00,000</div>
+<div class="row"><div><label>आवाज़</label><select id="vc9"><option value="M1">👨 वीर (M1)</option><option value="M2">👨 करण (M2)</option><option value="M3">👨 मोहन (M3)</option><option value="M4">👨 राघव (M4)</option><option value="M5">👨 देव (M5)</option><option value="F1">👩 सिया (F1)</option><option value="F2">👩 नेहा (F2)</option><option value="F3">👩 मीरा (F3)</option><option value="F4">👩 रिया (F4)</option><option value="F5">👩 तारा (F5)</option></select></div>
+<div><label>रफ़्तार</label><select id="sp9"><option value="0.85">धीमी</option><option value="0.95">थोड़ी धीमी</option><option value="1.05" selected>सामान्य</option><option value="1.15">थोड़ी तेज़</option><option value="1.3">तेज़</option></select></div></div>
+<div class="row"><div><label>क्वालिटी</label><select id="q9"><option value="5">तेज़ (5 स्टेप)</option><option value="8" selected>अच्छी (8 स्टेप)</option><option value="12">सबसे अच्छी (12 स्टेप, धीमी)</option></select></div></div>
+<button type="button" class="go" style="background:#ece6fb;color:var(--a);margin-top:10px;padding:10px" onclick="window.smp9?smp9():null">▶ इस आवाज़ का नमूना सुनें</button>
+<button class="go" id="g9" onclick="window.gen9?gen9():null">🎵 ऑडियो बनाएँ</button>
+<div class="msg" id="m9"></div><div id="pg9" style="display:none;height:10px;background:#ece6fb;border-radius:6px;margin-top:8px;overflow:hidden"><div id="pb9" style="height:100%;width:0;background:linear-gradient(120deg,var(--a),var(--b))"></div></div>
+<button class="go" id="r9" style="display:none" onclick="gen9(1)">↻ जहाँ रुका, वहीं से आगे बनाएँ</button>
+<audio id="a9" controls hidden></audio><a class="dl" id="d9" download="awaaz-supertonic.mp3">⬇️ पूरा MP3 डाउनलोड</a>
+<p class="small">लंबा टेक्स्ट अपने-आप हिस्सों में बनता है। फ़ोन की रफ़्तार पर निर्भर करता है — कमज़ोर फ़ोन पर धीमा हो सकता है। बनते समय पेज खुला रखें।</p>
+</div></section>
 </main>
 <script>
 const API="https://sonu-awaaz.vercel.app/api";
 const J=o=>({method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)});
 const $=i=>document.getElementById(i);
-function tab(n){const s=(n==5||n==6||n==8)?4:n;[1,2,3,4].forEach(i=>{const t=$('t'+i),b=$('tb'+i);if(t)t.hidden=s!=i;if(b)b.className=n==i?'on':''});$('tb5').className=n==5?'on':'';$('tb6').className=n==6?'on':'';$('tb8').className=n==8?'on':'';if(s==4&&typeof mode4=='function')mode4(n==5?'wn':n==6?'n2':n==8?'pl':'ch')}
+function tab(n){if(n==9&&!window.ST9){window.ST9=1;const m=document.createElement('script');m.type='module';m.src='st/st.js?v=1';document.head.appendChild(m)}const s=(n==5||n==6||n==8)?4:n;[1,2,3,4,9].forEach(i=>{const t=$('t'+i),b=$('tb'+i);if(t)t.hidden=s!=i;if(b)b.className=n==i?'on':''});$('tb5').className=n==5?'on':'';$('tb6').className=n==6?'on':'';$('tb8').className=n==8?'on':'';if(s==4&&typeof mode4=='function')mode4(n==5?'wn':n==6?'n2':n==8?'pl':'ch')}
 $('tx').oninput=()=>$('n').textContent=$('tx').value.length;$('tx2').oninput=()=>$('n2').textContent=$('tx2').value.length;
 ['rate','pitch','vol'].forEach((k,i)=>$(k).oninput=()=>$(['rv','pv','vv'][i]).textContent=$(k).value);
 const LN={hi:'हिंदी',en:'English',bn:'বাংলা',ta:'தமிழ்',te:'తెలుగు',mr:'मराठी',gu:'ગુજરાતી',kn:'ಕನ್ನಡ',ml:'മലയാളം',ur:'اردو',pa:'ਪੰਜਾਬੀ',ne:'नेपाली'};
