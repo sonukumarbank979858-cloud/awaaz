@@ -54,7 +54,7 @@ audio{width:100%;margin-top:12px}.dl{display:none;margin-top:8px;text-align:cent
 </div></section>
 
 <section id="t3"><div class="card">
-<textarea id="tx3" maxlength="400000" placeholder="यहाँ टेक्स्ट लिखें या पेस्ट करें…"></textarea><div class="cnt"><a href="#" onclick="$('tx3').value='';$('n3').textContent=0;return false" style="float:left;color:#b91c1c">✖ मिटाएँ</a><span id="n3">0</span> / <span id="mx3">4,00,000</span></div>
+<textarea id="tx3" maxlength="50000" placeholder="यहाँ टेक्स्ट लिखें या पेस्ट करें…"></textarea><div class="cnt"><a href="#" onclick="$('tx3').value='';$('n3').textContent=0;return false" style="float:left;color:#b91c1c">✖ मिटाएँ</a><span id="n3">0</span> / <span id="mx3">50,000</span></div>
 <label>भाषा</label><select id="lg3"></select>
 <label>आवाज़ · <span id="vcount"></span></label>
 <div class="vsel"><button type="button" class="vbtn" id="vbtn" onclick="tgV()"><span id="vcur"></span><span class="car">⌄</span></button>
@@ -62,7 +62,7 @@ audio{width:100%;margin-top:12px}.dl{display:none;margin-top:8px;text-align:cent
 <div class="flt"><button class="on" onclick="fv('all',this)">सभी</button><button onclick="fv('F',this)">👩 महिला</button><button onclick="fv('M',this)">👨 पुरुष</button><button onclick="fv('g',this)">⭐ भावपूर्ण</button><button onclick="fv('e',this)">⚡ असीमित</button><button onclick="fv('m',this)">🌐 बहुभाषी</button></div>
 <div class="vg" id="vg"></div></div></div>
 <details class="set"><summary>⚙️ आवाज़ सेटिंग</summary><div id="gopt"><label>अंदाज़ (⭐ आवाज़ों के लिए)</label><select id="gs"><option value="">सामान्य</option><option value="Read in Hindi like a calm devotional storyteller, with warmth and pauses">कथा/भक्ति</option><option value="Read cheerfully and energetically">खुशी से</option><option value="Read slowly and softly">धीरे, नरमी से</option><option value="Read like a news anchor, clear and confident">न्यूज़ एंकर</option><option value="Read like a teacher explaining to students, clear and friendly">टीचर</option><option value="Read with a sad, emotional tone">भावुक</option><option value="Read like an excited YouTuber">यूट्यूबर</option></select></div><div id="eopt"><div class="row"><div><label>रफ़्तार: <span id="rv3">0</span>%</label><input type="range" id="rate3" min="-50" max="50" value="0"></div><div><label>पिच: <span id="pv3">0</span></label><input type="range" id="pitch3" min="-30" max="30" value="0"></div></div><label>आवाज़ तेज़: <span id="vv3">0</span>%</label><input type="range" id="vol3" min="-50" max="50" value="0"></div></details>
-<p class="small">⚡ असीमित = कोई रोज़ की सीमा नहीं, एक बार में 4 लाख अक्षर तक · ⭐ भावपूर्ण = सबसे इंसानी, पर रोज़ की मुफ़्त सीमा, एक बार में 10,000 अक्षर</p>
+<p class="small">⚡ असीमित = कोई रोज़ की सीमा नहीं, एक बार में 50,000 अक्षर (लगभग डेढ़ घंटा) · ⭐ भावपूर्ण = सबसे इंसानी, पर रोज़ की मुफ़्त सीमा, एक बार में 10,000 अक्षर</p>
 <button class="go" id="g3" onclick="gen3()">ऑडियो बनाएँ</button>
 <div class="msg" id="m3"></div><audio id="a3" controls hidden></audio><a class="dl" id="d3" download="awaaz.mp3">⬇️ डाउनलोड</a>
 </div></section>
@@ -163,7 +163,7 @@ async function init3(){try{EV=await (await fetch(API+'/voices')).json()}catch(e)
  $('lg3').innerHTML=locs.map(l=>`<option value="${l}">${nm(l)} (${l})</option>`).join('');$('lg3').value='hi-IN';drawV()}
 $('lg3').onchange=()=>{L3=$('lg3').value;SEL=null;drawV();$('vpop').hidden=false};
 $('rate3').oninput=()=>$('rv3').textContent=$('rate3').value;$('pitch3').oninput=()=>$('pv3').textContent=$('pitch3').value;$('vol3').oninput=()=>$('vv3').textContent=$('vol3').value;
-function upd3(){const g=SEL&&SEL[0]=='g';const L=$('tx3').value.length;$('mx3').textContent=g?'10,000 (⭐)':'4,00,000 (⚡ असीमित)';$('n3').textContent=L.toLocaleString('en-IN')+(L>2000?' · लगभग '+Math.round(L/570)+' मिनट':'')}
+function upd3(){const g=SEL&&SEL[0]=='g';const L=$('tx3').value.length;$('mx3').textContent=g?'10,000 (⭐)':'50,000 (⚡ असीमित)';$('n3').textContent=L.toLocaleString('en-IN')+(L>2000?' · लगभग '+Math.round(L/570)+' मिनट':'')}
 $('tx3').oninput=upd3;setInterval(()=>{const g=SEL&&SEL[0]=='g';if(g!==window._g3){window._g3=g;upd3()}},500);init3();
 function chunks(t,n){const out=[];let cur='';for(const p of t.split(/(?<=[।.!?\n])\s*/)){if((cur+' '+p).length>n&&cur){out.push(cur);cur=''}if(p.length>n){for(let i=0;i<p.length;i+=n)out.push(p.slice(i,i+n))}else cur=cur?cur+' '+p:p}if(cur)out.push(cur);return out}
 function joinWav(bufs){const pcm=bufs.map(b=>new Uint8Array(b).slice(44));const len=pcm.reduce((a,b)=>a+b.length,0);const h=new Uint8Array(bufs[0].slice(0,44));const dv=new DataView(h.buffer);dv.setUint32(4,36+len,true);dv.setUint32(40,len,true);return new Blob([h,...pcm],{type:'audio/wav'})}
