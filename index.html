@@ -6,7 +6,7 @@
 header{background:linear-gradient(120deg,var(--a),var(--b));color:#fff;padding:22px 16px 18px;text-align:center}
 header h1{margin:0;font-size:26px}header p{margin:6px 0 0;opacity:.9;font-size:14px}
 main{max-width:760px;margin:0 auto;padding:14px}
-.tabs{display:flex;gap:8px;margin:6px 0 12px}.tabs button{flex:1;padding:11px 6px;border:0;border-radius:12px;background:#ece6fb;font-size:15px;font-weight:600;color:var(--c)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.tabs button{min-width:30%}.tabs button{flex:1;padding:11px 6px;border:0;border-radius:12px;background:#ece6fb;font-size:15px;font-weight:600;color:var(--c)}
 .tabs button.on{background:var(--a);color:#fff}
 .card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 10px #7c3aed18;margin-bottom:12px}
 textarea{width:100%;min-height:170px;border:1px solid #ddd;border-radius:12px;padding:12px;font-size:16px;font-family:inherit;resize:vertical}
@@ -41,7 +41,7 @@ audio{width:100%;margin-top:12px}.dl{display:none;margin-top:8px;text-align:cent
 </style></head><body>
 <header><h1>🎙️ आवाज़</h1><p>140+ भाषाएँ · 500+ आवाज़ें सुनकर चुनें · मुफ़्त डाउनलोड · सोनू की आवाज़</p></header>
 <main>
-<div class="tabs"><button id="tb3" class="on" onclick="tab(3)">🔊 आवाज़ें (140+ भाषाएँ)</button><button id="tb4" onclick="tab(4)">🎧 Chirp HD (लंबा ऑडियो)</button><button id="tb5" onclick="tab(5)">🌊 WaveNet (40 लाख)</button><button id="tb2" onclick="tab(2)">🧑 सोनू</button></div>
+<div class="tabs"><button id="tb3" class="on" onclick="tab(3)">🔊 आवाज़ें (140+ भाषाएँ)</button><button id="tb4" onclick="tab(4)">🎧 Chirp HD (लंबा ऑडियो)</button><button id="tb5" onclick="tab(5)">🌊 WaveNet (40 लाख)</button><button id="tb6" onclick="tab(6)">🧠 Neural2 (10 लाख)</button><button id="tb7" onclick="tab(7)">🟦 Edge TTS (असीमित)</button><button id="tb2" onclick="tab(2)">🧑 सोनू</button></div>
 
 <section id="t1" hidden><div class="card">
 <textarea id="tx" maxlength="5000" placeholder="यहाँ अपना टेक्स्ट लिखें या पेस्ट करें…"></textarea><div class="cnt"><span id="n">0</span> / 5000</div>
@@ -89,12 +89,24 @@ audio{width:100%;margin-top:12px}.dl{display:none;margin-top:8px;text-align:cent
 <audio id="a4" controls hidden></audio><a class="dl" id="d4" download="awaaz-chirp-hd.mp3">⬇️ पूरा MP3 डाउनलोड</a>
 <p class="small" id="ft4">हर महीने 9,50,000 अक्षर मुफ़्त (Google की मुफ़्त सीमा के अंदर) · रोज़ 3,00,000 तक · सीमा पूरी होते ही अपने-आप रुक जाता है, कोई पैसा नहीं कटता। बनते समय पेज खुला रखें।</p>
 </div></section>
+<section id="t7" hidden><div class="card">
+<p class="small">🟦 Microsoft Edge TTS — कोई कुंजी नहीं, कोई महीने की सीमा नहीं · लंबा टेक्स्ट अपने-आप हिस्सों में बँटकर एक MP3 बनता है · एक बार में 3,00,000 अक्षर तक</p>
+<textarea id="tx7" maxlength="300000" placeholder="यहाँ लंबा टेक्स्ट लिखें या पेस्ट करें…"></textarea><div class="cnt"><a href="#" onclick="$('tx7').value='';up7();return false" style="float:left;color:#b91c1c">✖ मिटाएँ</a><span id="n7">0</span> / 3,00,000</div>
+<div class="row"><div><label>आवाज़</label><select id="vc7"><option value="hi-IN-MadhurNeural">👨 मधुर (hi-IN-MadhurNeural)</option><option value="hi-IN-SwaraNeural">👩 स्वरा (hi-IN-SwaraNeural)</option></select></div>
+<div><label>रफ़्तार</label><select id="sp7"><option value="-20">बहुत धीमी</option><option value="-10">धीमी</option><option value="0" selected>सामान्य</option><option value="10">थोड़ी तेज़</option><option value="25">तेज़</option><option value="50">बहुत तेज़</option></select></div></div>
+<button type="button" class="go" style="background:#ece6fb;color:var(--a);margin-top:10px;padding:10px" onclick="smp7()">▶ इस आवाज़ का नमूना सुनें</button>
+<button class="go" id="g7" onclick="gen7()">🟦 लंबा ऑडियो बनाएँ</button>
+<div class="msg" id="m7"></div><div id="pg7" style="display:none;height:10px;background:#ece6fb;border-radius:6px;margin-top:8px;overflow:hidden"><div id="pb7" style="height:100%;width:0;background:linear-gradient(120deg,var(--a),var(--b))"></div></div>
+<button class="go" id="r7" style="display:none" onclick="gen7(1)">↻ जहाँ रुका, वहीं से आगे बनाएँ</button>
+<audio id="a7" controls hidden></audio><a class="dl" id="d7" download="awaaz-edge.mp3">⬇️ पूरा MP3 डाउनलोड</a>
+<p class="small">⚠️ Edge TTS Microsoft की अनौपचारिक सेवा है, कभी भी बंद हो सकती है। ऐसा हो तो Neural2 या WaveNet टैब से बनाएँ (बैकअप)। ध्यान दें: Arjun आवाज़ Edge में उपलब्ध नहीं है, सिर्फ़ मधुर और स्वरा। बनते समय पेज खुला रखें।</p>
+</div></section>
 </main>
 <script>
 const API="https://sonu-awaaz.vercel.app/api";
 const J=o=>({method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)});
 const $=i=>document.getElementById(i);
-function tab(n){const s=n==5?4:n;[1,2,3,4].forEach(i=>{const t=$('t'+i),b=$('tb'+i);if(t)t.hidden=s!=i;if(b)b.className=n==i?'on':''});$('tb5').className=n==5?'on':'';if(s==4&&typeof mode4=='function')mode4(n==5?'wn':'ch')}
+function tab(n){const s=(n==5||n==6)?4:n;[1,2,3,4,7].forEach(i=>{const t=$('t'+i),b=$('tb'+i);if(t)t.hidden=s!=i;if(b)b.className=n==i?'on':''});$('tb5').className=n==5?'on':'';$('tb6').className=n==6?'on':'';if(s==4&&typeof mode4=='function')mode4(n==5?'wn':n==6?'n2':'ch')}
 $('tx').oninput=()=>$('n').textContent=$('tx').value.length;$('tx2').oninput=()=>$('n2').textContent=$('tx2').value.length;
 ['rate','pitch','vol'].forEach((k,i)=>$(k).oninput=()=>$(['rv','pv','vv'][i]).textContent=$(k).value);
 const LN={hi:'हिंदी',en:'English',bn:'বাংলা',ta:'தமிழ்',te:'తెలుగు',mr:'मराठी',gu:'ગુજરાતી',kn:'ಕನ್ನಡ',ml:'മലയാളം',ur:'اردو',pa:'ਪੰਜਾਬੀ',ne:'नेपाली'};
@@ -202,15 +214,17 @@ loadVoices();
 const CH="https://rypdlwistramwltrekgt.supabase.co/functions/v1/chirp";
 let CV=[],CB=[],CP=[],CK='',MODE='ch',CVC=null,CVW=null,FBW=0;const INR=n=>Number(n).toLocaleString('en-IN');
 const CN={};HV.filter(h=>h[0]=='g').forEach(h=>CN[h[1]]=[h[2],h[4]]);
-const HD4={ch:$('hd4').innerHTML,wn:'🌊 Google WaveNet — साफ़ आवाज़, हर महीने 40 लाख अक्षर तक मुफ़्त · घंटों लंबा ऑडियो एक MP3 में · एक बार में 3,00,000 अक्षर तक'};
-const FT4={ch:$('ft4').innerHTML+' Chirp की सीमा पूरी होते ही अपने-आप WaveNet आवाज़ से बनेगा।',wn:'हर महीने 39,00,000 अक्षर मुफ़्त (Google की 40 लाख मुफ़्त सीमा के अंदर) · रोज़ 10,00,000 तक · सीमा पूरी होते ही अपने-आप रुक जाता है, कोई पैसा नहीं कटता। बनते समय पेज खुला रखें।'};
+const HD4={n2:'🧠 Google Neural2 — साफ़, स्वाभाविक हिंदी · 4 आवाज़ें (Neural2-A, B, C, D) · घंटों लंबा ऑडियो एक MP3 में · एक बार में 3,00,000 अक्षर तक',ch:$('hd4').innerHTML,wn:'🌊 Google WaveNet — साफ़ आवाज़, हर महीने 40 लाख अक्षर तक मुफ़्त · घंटों लंबा ऑडियो एक MP3 में · एक बार में 3,00,000 अक्षर तक'};
+const FT4={n2:'हर महीने 10 लाख अक्षर मुफ़्त (Google Neural2 की मुफ़्त सीमा, लगभग 18 घंटे) · इस फ़ोन/ब्राउज़र पर 9,50,000 अक्षर/महीना पर अपने-आप रुक जाता है · वही Google कुंजी और PIN। बनते समय पेज खुला रखें।',ch:$('ft4').innerHTML+' Chirp की सीमा पूरी होते ही अपने-आप WaveNet आवाज़ से बनेगा।',wn:'हर महीने 39,00,000 अक्षर मुफ़्त (Google की 40 लाख मुफ़्त सीमा के अंदर) · रोज़ 10,00,000 तक · सीमा पूरी होते ही अपने-आप रुक जाता है, कोई पैसा नहीं कटता। बनते समय पेज खुला रखें।'};
 async function mode4(m){if(m==MODE&&CV.length)return;MODE=m;CK='';$('hd4').innerHTML=HD4[m];$('ft4').innerHTML=FT4[m];await init4();st4()}
-async function init4(){try{if(MODE=='wn')CV=CVW||(CVW=await (await fetch(CH+'?action=voices&kind=wavenet')).json());else CV=CVC||(CVC=await (await fetch(CH)).json())}catch(e){CV=[]}
+const N2V=[{id:'hi-IN-Neural2-A',lang:'hi-IN',g:'F'},{id:'hi-IN-Neural2-B',lang:'hi-IN',g:'M'},{id:'hi-IN-Neural2-C',lang:'hi-IN',g:'M'},{id:'hi-IN-Neural2-D',lang:'hi-IN',g:'F'}];
+const N2K=()=>'n2used_'+new Date().toISOString().slice(0,7),N2CAP=950000,n2used=()=>+(localStorage[N2K()]||0),n2add=c=>{localStorage[N2K()]=n2used()+c};
+async function init4(){try{if(MODE=='n2')CV=N2V;else if(MODE=='wn')CV=CVW||(CVW=await (await fetch(CH+'?action=voices&kind=wavenet')).json());else CV=CVC||(CVC=await (await fetch(CH)).json())}catch(e){CV=[]}
  const dn=new Intl.DisplayNames(['hi'],{type:'language'});const nm=l=>{try{return dn.of(l)}catch(e){return l}};
  const ls=[...new Set(CV.map(v=>v.lang))].sort((a,b)=>(b=='hi-IN')-(a=='hi-IN')||(b=='en-IN')-(a=='en-IN')||(b.endsWith('-IN'))-(a.endsWith('-IN'))||nm(a).localeCompare(nm(b),'hi'));
  $('lg4').innerHTML=ls.map(l=>`<option value="${l}">${nm(l)} (${l})</option>`).join('');$('lg4').value='hi-IN';fill4()}
 function fill4(){const l=$('lg4').value;const vs=CV.filter(v=>v.lang==l).sort((a,b)=>(a.g>b.g?1:a.g<b.g?-1:0));
- $('vc4').innerHTML=vs.map(v=>{if(MODE=='wn'){const s=v.id.split('-').slice(2).join('-');return `<option value="${v.id}">${v.g=='F'?'👩 महिला':'👨 पुरुष'} · ${s}</option>`}const s=v.id.split('-HD-')[1];const h=CN[s];return `<option value="${v.id}">${v.g=='F'?'👩':'👨'} ${h?h[0]+' · '+h[1]:s} (${s})</option>`}).join('');
+ $('vc4').innerHTML=vs.map(v=>{if(MODE!='ch'){const s=v.id.split('-').slice(2).join('-');return `<option value="${v.id}">${v.g=='F'?'👩 महिला':'👨 पुरुष'} · ${s}</option>`}const s=v.id.split('-HD-')[1];const h=CN[s];return `<option value="${v.id}">${v.g=='F'?'👩':'👨'} ${h?h[0]+' · '+h[1]:s} (${s})</option>`}).join('');
  const k=vs.find(v=>v.id.endsWith('-Kore'));if(k)$('vc4').value=k.id}
 $('lg4').onchange=fill4;
 function up4(){const L=$('tx4').value.length;$('n4').textContent=INR(L)+(L>1500?' · लगभग '+(L>56000?(L/56000).toFixed(1)+' घंटे':Math.round(L/930)+' मिनट'):'')}
@@ -219,12 +233,13 @@ function pin4(){return $('pin4').value.trim()}
 async function st4(){if(!pin4())return null;try{const r=await fetch(CH,J({action:'status',pin:pin4()}));const d=await r.json();
  if(!r.ok){$('q4').innerHTML='<span class="err">'+(d.msg||'PIN ग़लत है।')+'</span>';return null}
  const w={month_left:d.wavenet_month_left??0,day_left:d.wavenet_day_left??0};
+ if(MODE=='n2'){const l=Math.max(0,N2CAP-n2used());$('q4').textContent='✅ PIN ठीक · Neural2 — इस फ़ोन पर इस महीने बचे: '+INR(l)+' अक्षर';return {month_left:l,day_left:l}}
  if(MODE=='wn'){$('q4').textContent='✅ WaveNet — इस महीने बचे: '+INR(w.month_left)+' अक्षर · आज बचे: '+INR(w.day_left);return w}
  $('q4').textContent='✅ Chirp — इस महीने बचे: '+INR(d.month_left)+' · आज: '+INR(d.day_left)+' · WaveNet बैकअप: '+INR(w.month_left);
  return {month_left:d.month_left+w.month_left,day_left:Math.min(d.month_left,d.day_left)+Math.min(w.month_left,w.day_left)}}catch(e){$('q4').textContent='सर्वर से जुड़ नहीं पाए।';return null}}
 $('pin4').onchange=()=>{localStorage.pin=pin4();st4()};
 function sh4(m,dl,ml){if(ml!=null)$('q4').textContent='✅ '+(m?'WaveNet':'Chirp')+' — इस महीने बचे: '+INR(ml)+' अक्षर · आज बचे: '+INR(dl)}
-function sh4r(r){if((r.headers.get('x-voice-used')||'').includes('-Wavenet-')){if(MODE=='ch')FBW=1;sh4(1,r.headers.get('x-wn-day-left'),r.headers.get('x-wn-month-left'))}else sh4(0,r.headers.get('x-day-left'),r.headers.get('x-month-left'))}
+function sh4r(r){if(MODE=='n2'){$('q4').textContent='✅ Neural2 — इस फ़ोन पर इस महीने बचे: '+INR(Math.max(0,N2CAP-n2used()))+' अक्षर';return}if((r.headers.get('x-voice-used')||'').includes('-Wavenet-')){if(MODE=='ch')FBW=1;sh4(1,r.headers.get('x-wn-day-left'),r.headers.get('x-wn-month-left'))}else sh4(0,r.headers.get('x-day-left'),r.headers.get('x-month-left'))}
 function split4(t,n=1100,B=3800){t=t.replace(/\r/g,'').replace(/[ \t]+/g,' ').replace(/\n{2,}/g,'\n').trim();const by=s=>new TextEncoder().encode(s).length;
  const ps=t.split(/(?<=[।॥.?!\n])\s*/).filter(x=>x.trim());const o=[];let c='';
  const push=p=>{while(p.length>n||by(p)>B){let k=p.lastIndexOf(',',n);if(k<n/3)k=p.lastIndexOf(' ',n);if(k<n/3)k=n;while(by(p.slice(0,k))>B)k=Math.floor(k*.8);o.push(p.slice(0,k).trim());p=p.slice(k).trim()}return p};
@@ -232,7 +247,7 @@ function split4(t,n=1100,B=3800){t=t.replace(/\r/g,'').replace(/[ \t]+/g,' ').re
   const x=c?c+' '+p:p;if(x.length<=n&&by(x)<=B)c=x;else{if(c)o.push(c);c=p}}if(c)o.push(c);return o.filter(x=>/[\p{L}\p{N}]/u.test(x))}
 async function one4(i,v,sp){let le='';for(let a=0;a<5;a++){if(a)await new Promise(z=>setTimeout(z,2000*a));let r;
  try{r=await fetch(CH,J({action:'tts',pin:pin4(),voice:v,rate:sp,text:CP[i]}))}catch(e){le='नेटवर्क';continue}
- if(r.ok){CB[i]=await r.arrayBuffer();sh4r(r);return}
+ if(r.ok){CB[i]=await r.arrayBuffer();if(MODE=='n2')n2add([...CP[i]].length);sh4r(r);return}
  let d={};try{d=await r.json()}catch(e){}if(r.status==403||r.status==429)throw 'STOP:'+(d.msg||'रुका');le='सर्वर '+r.status}
  throw 'भाग '+(i+1)+' नहीं बना ('+le+')'}
 async function smp4(){if(!pin4())return $('q4').textContent='🔒 पहले PIN डालें।';const v=$('vc4').value;const l=$('lg4').value.split('-')[0];
@@ -254,6 +269,30 @@ async function gen4(resume){const t=$('tx4').value.trim();if(!t){$('m4').textCon
  if(err){const m=String(err).replace('STOP:','');$('m4').innerHTML='<span class="err">'+m+' · '+done+'/'+CP.length+' भाग बने।</span>';if(!String(err).startsWith('STOP:')||/सीमा/.test(m))$('r4').style.display='block';$('g4').disabled=false;st4();return}
  const blob=new Blob(CB,{type:'audio/mpeg'});const u=URL.createObjectURL(blob);$('a4').src=u;$('a4').hidden=false;$('d4').href=u;$('d4').style.display='block';
  $('d4').download='awaaz-'+v.split('-').slice(2).join('-')+'-'+new Date().toISOString().slice(0,10)+'.mp3';
- $('m4').textContent=(FBW?'(Chirp सीमा पूरी — कुछ/सभी भाग WaveNet से) ':'')+`✅ तैयार! ${CP.length} भाग · ${(blob.size/1048576).toFixed(1)} MB · ${Math.round((Date.now()-t0)/1000)} सेकंड में बना`;$('g4').disabled=false}
+ $('m4').textContent=(MODE=='n2'?'🧠 Neural2 · ':'')+(FBW&&MODE=='ch'?'(Chirp सीमा पूरी — कुछ/सभी भाग WaveNet से) ':'')+`✅ तैयार! ${CP.length} भाग · ${(blob.size/1048576).toFixed(1)} MB · ${Math.round((Date.now()-t0)/1000)} सेकंड में बना`;$('g4').disabled=false}
+
+// ===== 🟦 Edge TTS (लंबा ऑडियो) — same Vercel edge-tts API, no key =====
+let EB=[],EP=[],EK='';
+function up7(){const L=$('tx7').value.length;$('n7').textContent=INR(L)+(L>1500?' · लगभग '+(L>56000?(L/56000).toFixed(1)+' घंटे':Math.round(L/930)+' मिनट'):'')}
+$('tx7').oninput=up7;
+async function one7(i,v,sp){let le='';for(let a=0;a<5;a++){if(a)await new Promise(z=>setTimeout(z,2500*a));
+ try{const r=await fetch(API+'/tts',J({text:EP[i],voice:v,rate:sp,pitch:'0',volume:'0'}));
+  if(r.ok&&(r.headers.get('content-type')||'').includes('audio')){EB[i]=await r.arrayBuffer();return}le='सर्वर '+r.status}catch(e){le='नेटवर्क'}}
+ throw 'भाग '+(i+1)+' नहीं बना ('+le+')'}
+async function smp7(){try{const r=await fetch(API+'/tts',J({text:SS.hi,voice:$('vc7').value,rate:$('sp7').value,pitch:'0',volume:'0'}));if(!r.ok)throw r.status;
+ new Audio(URL.createObjectURL(await r.blob())).play()}catch(e){$('m7').innerHTML='<span class="err">नमूना नहीं बना — सर्वर जाग रहा हो सकता है, 1 मिनट बाद दोबारा दबाएँ।</span>'}}
+async function gen7(resume){const t=$('tx7').value.trim();if(!t){$('m7').textContent='पहले टेक्स्ट लिखें।';return}
+ const v=$('vc7').value,sp=$('sp7').value,key=v+'|'+sp+'|'+t;
+ if(!resume||key!==EK){EP=split4(t,1500,6000);EB=new Array(EP.length);EK=key}
+ $('g7').disabled=true;$('r7').style.display='none';$('a7').pause();$('a7').hidden=true;$('d7').style.display='none';
+ let wl=null;try{wl=await navigator.wakeLock.request('screen')}catch(e){}
+ $('pg7').style.display='block';const t0=Date.now();let done=EB.filter(Boolean).length,nx=0,err=null;
+ const draw=()=>{$('m7').textContent=`बन रहा है… भाग ${done}/${EP.length} (${Math.round(done*100/EP.length)}%) · पेज खुला रखें`;$('pb7').style.width=(done*100/EP.length)+'%'};draw();
+ await Promise.all([0,1,2].map(async()=>{while(!err&&nx<EP.length){const i=nx++;if(EB[i])continue;try{await one7(i,v,sp);done++;draw()}catch(e){err=err||e}}}));
+ try{wl&&wl.release()}catch(e){}
+ if(err){$('m7').innerHTML='<span class="err">'+err+' · '+done+'/'+EP.length+' भाग बने। Edge अभी बंद हो सकता है — थोड़ी देर बाद "आगे बनाएँ" दबाएँ या Neural2/WaveNet टैब इस्तेमाल करें।</span>';$('r7').style.display='block';$('g7').disabled=false;return}
+ const blob=new Blob(EB,{type:'audio/mpeg'});const u=URL.createObjectURL(blob);$('a7').src=u;$('a7').hidden=false;$('d7').href=u;$('d7').style.display='block';
+ $('d7').download='awaaz-edge-'+v.split('-')[2].replace('Neural','')+'-'+new Date().toISOString().slice(0,10)+'.mp3';
+ $('m7').textContent=`✅ तैयार! ${EP.length} भाग · ${(blob.size/1048576).toFixed(1)} MB · ${Math.round((Date.now()-t0)/1000)} सेकंड में बना`;$('g7').disabled=false}
 init4();
 </script></body></html>
