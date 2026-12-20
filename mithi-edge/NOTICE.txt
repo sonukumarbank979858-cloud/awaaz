@@ -1,0 +1,1 @@
+Mithi v1 Edge browser demo by Oomni (https://huggingface.co/spaces/Oomni/mithi-v1-edge-demo), model https://huggingface.co/Oomni/mithi-v1-edge - Apache-2.0. espeak-ng: GPL-3.0 (see vendor/espeak/COPYING).
