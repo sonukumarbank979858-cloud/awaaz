@@ -2,6 +2,8 @@
 (()=>{const FN='https://rypdlwistramwltrekgt.supabase.co/functions/v1/sa';
 const call=(a,o={})=>fetch(FN,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:a,token:localStorage.sa_tok,...o})}).then(async r=>{const d=await r.json().catch(()=>({}));if(r.status==401&&a!=='login'){delete localStorage.sa_tok;ME=null;draw()}if(!r.ok)throw d.error||'गड़बड़';return d});
 let C=null,ME=null,LASTCLICK={},SEEN=new Set();
+(()=>{try{let v=localStorage.sa_vid;if(!v||!/^[A-Za-z0-9_-]{8,64}$/.test(v)){v=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9]/g,'');localStorage.sa_vid=v}
+ fetch(FN,{method:'POST',headers:{'content-type':'application/json'},keepalive:true,body:JSON.stringify({action:'hit',vid:v,path:location.pathname,ref:document.referrer,token:localStorage.sa_tok})}).catch(()=>{})}catch(e){}})();
 const css=`header{position:relative}
 #sab{position:absolute;top:10px;right:10px;z-index:50;font-size:14px;text-align:left}
 #sab .av{display:flex;align-items:center;gap:4px;background:#ffffff26;border:1px solid #ffffff55;border-radius:22px;padding:3px 6px 3px 3px;cursor:pointer;color:#fff}
@@ -50,6 +52,7 @@ function gated(btn){const s=btn.closest('section[id^="t"]');if(!s)return null;if
  const t=(btn.textContent||'').trim();if(!/बनाएँ|Speak/.test(t)||/नमूना|सुनें/.test(t))return null;return s}
 document.addEventListener('click',e=>{if(!C||!C.google_client_id)return;const b=e.target.closest&&e.target.closest('button');if(!b)return;const s=gated(b);if(!s)return;
  if(!ME){e.preventDefault();e.stopImmediatePropagation();needLogin();return}
+ if(ME.blocked){e.preventDefault();e.stopImmediatePropagation();alert('आपका अकाउंट ब्लॉक कर दिया गया है। मदद के लिए संपर्क करें।');return}
  if(!ME.pro&&ME.used>=ME.limit){e.preventDefault();e.stopImmediatePropagation();plans();return}
  LASTCLICK[s.id]=Date.now()},true);
 document.addEventListener('loadedmetadata',e=>{const a=e.target;if(!C||!ME||ME.pro||!(a instanceof HTMLMediaElement))return;const src=a.currentSrc||a.src;if(!src||!src.startsWith('blob:')||SEEN.has(src))return;

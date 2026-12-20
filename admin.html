@@ -1,40 +1,195 @@
-<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>एडमिन — SmartAwaaz</title>
-<style>body{margin:0;font-family:system-ui,sans-serif;background:#f6f3ff;color:#222}header{background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff;padding:14px;text-align:center;font-weight:700;font-size:18px}
-main{max-width:900px;margin:auto;padding:12px}.card{background:#fff;border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 2px 10px #0001}h3{margin:0 0 10px}
-label{display:block;font-size:13px;margin:8px 0 3px;color:#555}input,select{width:100%;box-sizing:border-box;padding:10px;border:1px solid #ddd;border-radius:10px;font-size:15px}
-button{border:0;border-radius:10px;padding:10px 14px;color:#fff;background:linear-gradient(90deg,#7c3aed,#db2777);font-weight:600;cursor:pointer;margin-top:10px}.sec{background:#eee;color:#333}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}.stats div{background:#f6f3ff;border-radius:10px;padding:10px}.stats b{display:block;font-size:20px}
-.u{border-bottom:1px solid #eee;padding:10px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.u .i{flex:1;min-width:200px;font-size:14px}.u button{margin:0;padding:7px 10px;font-size:13px}
-.msg{font-size:14px;margin-top:8px}small{color:#777}table{width:100%;font-size:13px;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #eee;text-align:left}</style></head><body>
-<header>🛠️ SmartAwaaz एडमिन पैनल</header><main>
-<div class="card" id="login"><h3>लॉगिन</h3><label>एडमिन पासवर्ड</label><input id="pw" type="password"><button onclick="login()">लॉगिन</button><p class="msg" id="lm"></p></div>
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>एडमिन डैशबोर्ड — SmartAwaaz</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;background:#f6f3ff;color:#222;font-size:15px}
+:root{--g:linear-gradient(90deg,#7c3aed,#db2777);--p:#7c3aed;--k:#db2777}
+header{background:var(--g);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:30}
+header b{font-size:17px;flex:1}header button{margin:0;background:#ffffff2e;border:1px solid #ffffff66;padding:6px 12px}
+#nav{position:fixed;top:52px;left:0;bottom:0;width:210px;background:#fff;box-shadow:2px 0 12px #0000000d;padding:12px 8px;z-index:20}
+#nav a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;color:#333;text-decoration:none;font-weight:600;margin-bottom:4px;cursor:pointer}
+#nav a .ic{font-size:19px}#nav a.on{background:var(--g);color:#fff}#nav a:not(.on):hover{background:#f3eefe}
+main{margin-left:210px;padding:16px;max-width:1200px}
+@media(max-width:800px){#nav{top:auto;bottom:0;left:0;right:0;width:auto;height:62px;display:flex;padding:4px;box-shadow:0 -2px 12px #0000001a}
+ #nav a{flex:1;flex-direction:column;gap:1px;padding:6px 2px;font-size:11px;margin:0;justify-content:center;text-align:center}#nav a .ic{font-size:20px}
+ main{margin-left:0;padding:10px 10px 80px}}
+.card{background:#fff;border-radius:14px;padding:14px;margin:0 0 14px;box-shadow:0 2px 10px #0000000f}h2{margin:4px 0 14px;font-size:20px}h3{margin:0 0 10px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px;margin-bottom:14px}
+.st{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 2px 10px #0000000f;position:relative;overflow:hidden}
+.st:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--g)}
+.st .l{font-size:12.5px;color:#666}.st .v{font-size:24px;font-weight:800;margin:2px 0;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}.st .s{font-size:12px;color:#888}
+label{display:block;font-size:13px;margin:10px 0 4px;color:#555}
+input,select{width:100%;padding:9px 10px;border:1px solid #ddd;border-radius:10px;font-size:15px;background:#fff;font-family:inherit}
+button{border:0;border-radius:10px;padding:9px 14px;color:#fff;background:var(--g);font-weight:600;cursor:pointer;font-family:inherit;font-size:14px}
+button.sec{background:#eee;color:#333}button.red{background:#ef4444}button.grn{background:#16a34a}button:disabled{opacity:.5}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}.bar>*{width:auto}.bar input[type=search]{flex:1;min-width:180px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}table{width:100%;font-size:13.5px;border-collapse:collapse}
+th{background:#f6f3ff;color:#555;font-weight:600;white-space:nowrap;position:sticky;top:0}td,th{padding:8px;border-bottom:1px solid #f0f0f0;text-align:left;vertical-align:middle}
+tr.ck{cursor:pointer}tr.ck:hover td{background:#faf7ff}
+.av{width:34px;height:34px;border-radius:50%;object-fit:cover;background:var(--p);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.un{display:flex;align-items:center;gap:8px;min-width:190px}.un small{display:block;color:#888}
+.tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap}.t-pro{background:#fef3c7;color:#92400e}.t-free{background:#eee;color:#555}.t-blk{background:#fee2e2;color:#b91c1c}.t-paid{background:#dcfce7;color:#166534}.t-pend{background:#ffedd5;color:#9a3412}
+.msg{font-size:14px;margin-top:8px}small{color:#888}.muted{color:#888;font-size:13px}
+.warn{background:#fff7ed;border:1px solid #fdba74;color:#9a3412;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+.pg{display:flex;gap:6px;align-items:center;justify-content:center;margin-top:10px;flex-wrap:wrap}.pg button{padding:6px 12px}
+.ch{width:100%;height:auto;display:block}.chw{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.hb{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13.5px}.hb .n{flex:0 0 42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hb .t{flex:1;height:10px;background:#f0ebfd;border-radius:6px;overflow:hidden}.hb .t i{display:block;height:100%;background:var(--g)}.hb .c{flex:0 0 48px;text-align:right;font-weight:600}
+#dr{position:fixed;inset:0;background:#0006;z-index:50;display:flex;justify-content:flex-end}#dr .pn{background:#f6f3ff;width:min(560px,100%);height:100%;overflow:auto;padding:14px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px}.kv span{color:#777}
+#login{max-width:380px;margin:12vh auto}
+.tabs>section{display:none}.tabs>section.on{display:block}
+</style></head><body>
+<header><b>🛠️ SmartAwaaz एडमिन</b><button id="rf" hidden onclick="refresh()">🔄</button></header>
+<div class="card" id="login"><h3>🔐 एडमिन लॉगिन</h3><label>एडमिन पासवर्ड</label><input id="pw" type="password" onkeydown="if(event.key==='Enter')login()"><button style="margin-top:12px;width:100%" onclick="login()">लॉगिन</button><p class="msg" id="lm"></p></div>
 <div id="app" hidden>
-<div class="card"><div class="stats"><div><b id="s1">-</b>यूज़र</div><div><b id="s2">-</b>Pro यूज़र</div><div><b id="s3">-</b>पेमेंट</div><div><b id="s4">-</b>कमाई ₹</div></div></div>
-<div class="card"><h3>⚙️ सेटिंग</h3>
+<nav id="nav">
+<a data-t="dash" class="on"><span class="ic">📊</span>डैशबोर्ड</a><a data-t="users"><span class="ic">👥</span>यूज़र</a><a data-t="pays"><span class="ic">💳</span>पेमेंट</a><a data-t="traffic"><span class="ic">🌐</span>ट्रैफ़िक</a><a data-t="set"><span class="ic">⚙️</span>सेटिंग</a>
+</nav>
+<main class="tabs">
+<section id="t-dash" class="on"><h2>📊 डैशबोर्ड</h2><div id="warns"></div>
+<div class="grid" id="cards"></div>
+<div class="chw"><div class="card"><h3>👀 रोज़ के विज़िटर (30 दिन)</h3><div id="c1"></div></div><div class="card"><h3>🆕 रोज़ के नए यूज़र (30 दिन)</h3><div id="c2"></div></div><div class="card"><h3>💰 रोज़ की कमाई ₹ (30 दिन)</h3><div id="c3"></div></div></div>
+</section>
+
+<section id="t-users"><h2>👥 यूज़र</h2>
+<div class="card"><div class="bar"><input type="search" id="uq" placeholder="🔍 नाम या ईमेल खोजें" oninput="UP=1;drawUsers()">
+<select id="uf" onchange="UP=1;drawUsers()"><option value="all">सभी</option><option value="pro">Pro</option><option value="free">मुफ़्त</option><option value="paid">पैसे देने वाले</option><option value="blocked">ब्लॉक</option></select>
+<select id="us" onchange="drawUsers()"><option value="seen">हाल में लॉगिन</option><option value="new">नए पहले</option><option value="old">पुराने पहले</option><option value="paid">सबसे ज़्यादा भुगतान</option><option value="used">सबसे ज़्यादा उपयोग</option><option value="name">नाम (अ-ज़)</option></select>
+<button class="sec" onclick="csvUsers()">⬇️ CSV</button></div>
+<div class="muted" id="ucount"></div><div class="tw"><table><thead><tr><th>यूज़र</th><th>जुड़े</th><th>आख़िरी लॉगिन</th><th>प्लान</th><th>इस महीने</th><th>कुल भुगतान</th></tr></thead><tbody id="ub"></tbody></table></div><div class="pg" id="upg"></div></div>
+<div class="card"><h3>➕ नए ईमेल को मुफ़्त Pro दें</h3><small>यूज़र ने अभी लॉगिन न किया हो तब भी; उसी Gmail से लॉगिन करते ही Pro मिल जाएगा</small>
+<div class="bar" style="margin-top:8px"><input id="ne" type="email" placeholder="example@gmail.com" style="flex:1;min-width:200px"><select id="nd"></select><button onclick="addEmail()">🎁 Pro दें</button></div><p class="msg" id="nm"></p></div>
+</section>
+
+<section id="t-pays"><h2>💳 पेमेंट</h2>
+<div class="grid" id="pcards"></div>
+<div class="card"><div class="bar"><input type="search" id="pq" placeholder="🔍 नाम, ईमेल या Payment ID" oninput="PP=1;drawPays()">
+<select id="pf" onchange="PP=1;drawPays()"><option value="all">सभी स्थिति</option><option value="paid">✅ सफल</option><option value="pending">⏳ अधूरे</option></select>
+<label style="margin:0">से</label><input type="date" id="pd1" onchange="PP=1;drawPays()"><label style="margin:0">तक</label><input type="date" id="pd2" onchange="PP=1;drawPays()">
+<button class="sec" onclick="csvPays()">⬇️ CSV</button></div>
+<div class="tw"><table><thead><tr><th>तारीख</th><th>नाम / ईमेल</th><th>प्लान</th><th>₹</th><th>स्थिति</th><th>Razorpay Payment ID</th></tr></thead><tbody id="pb"></tbody></table></div><div class="pg" id="ppg"></div></div>
+</section>
+
+<section id="t-traffic"><h2>🌐 ट्रैफ़िक</h2>
+<div class="bar"><select id="tr" onchange="loadTraffic()"><option value="1">आज</option><option value="7">पिछले 7 दिन</option><option value="30" selected>पिछले 30 दिन</option><option value="90">पिछले 90 दिन</option></select></div>
+<div class="chw"><div class="card"><h3>📱 मोबाइल बनाम 💻 डेस्कटॉप</h3><div id="tdev"></div></div><div class="card"><h3>📄 टॉप पेज</h3><div id="tpg"></div></div><div class="card"><h3>🔗 टॉप रेफ़रर (कहाँ से आए)</h3><div id="tref"></div></div></div>
+<div class="card"><h3>👀 आज के विज़िटर <small id="tvc"></small></h3><div class="tw"><table><thead><tr><th>समय</th><th>विज़िटर</th><th>पेज</th><th>व्यू</th><th>डिवाइस</th><th>कहाँ से</th></tr></thead><tbody id="tvb"></tbody></table></div></div>
+</section>
+
+<section id="t-set"><h2>⚙️ सेटिंग</h2><div id="swarn"></div>
+<div class="card"><h3>💳 पेमेंट और लॉगिन</h3>
 <label>Razorpay Key ID</label><input id="rz_key_id" placeholder="rzp_live_...">
 <label>Razorpay Key Secret <small>(सेव होने के बाद छुपा दिखेगा)</small></label><input id="rz_key_secret" type="password" placeholder="नया डालें या खाली छोड़ें">
 <label>Google Client ID <small>(Google लॉगिन के लिए)</small></label><input id="google_client_id" placeholder="....apps.googleusercontent.com">
 <label>महीने का प्लान (₹)</label><input id="price_month" type="number"><label>साल का प्लान (₹)</label><input id="price_year" type="number">
 <label>मुफ़्त मिनट हर महीने</label><input id="free_minutes" type="number">
-<button onclick="save()">💾 सेव करें</button><p class="msg" id="sm"></p></div>
-<div class="card"><h3>👥 यूज़र और मुफ़्त Pro</h3><input id="q" placeholder="ईमेल या नाम से खोजें" oninput="clearTimeout(window.T);T=setTimeout(users,400)"><div id="ul"></div><div style="margin-top:12px;padding-top:10px;border-top:2px dashed #eee"><b>➕ नए ईमेल को मुफ़्त Pro दें</b><br><small>यूज़र ने अभी लॉगिन न किया हो तब भी; उसी Gmail से लॉगिन करते ही Pro मिल जाएगा</small><input id="ne" type="email" placeholder="example@gmail.com" style="margin-top:6px"><select id="nd" style="margin-top:6px"><option value="30">1 महीना</option><option value="90">3 महीने</option><option value="365">1 साल</option><option value="3650">10 साल</option></select><button onclick="addEmail()">🎁 जोड़ें और Pro दें</button><p class="msg" id="nm"></p></div></div>
-<div class="card"><h3>💳 पेमेंट</h3><div id="pl"></div></div>
-<div class="card"><h3>🔑 पासवर्ड बदलें</h3><input id="npw" type="password" placeholder="नया पासवर्ड (कम से कम 6 अक्षर)"><button class="sec" onclick="chpw()">बदलें</button><p class="msg" id="pm"></p></div>
-<button class="sec" onclick="localStorage.removeItem('sa_adm');location.reload()">लॉगआउट</button></div></main>
+<button style="margin-top:12px" onclick="save()">💾 सेव करें</button><p class="msg" id="sm"></p></div>
+<div class="card"><h3>🔑 पासवर्ड बदलें</h3><input id="npw" type="password" placeholder="नया पासवर्ड (कम से कम 6 अक्षर)"><button style="margin-top:10px" class="sec" onclick="chpw()">बदलें</button><p class="msg" id="pm"></p></div>
+<div class="card"><button class="red" onclick="logout()">🚪 लॉगआउट</button></div>
+</section>
+</main></div>
+<div id="dr" hidden onclick="if(event.target===this)closeDr()"><div class="pn" id="drp"></div></div>
 <script>
 const FN='https://rypdlwistramwltrekgt.supabase.co/functions/v1/sa',$=id=>document.getElementById(id);
+const DAYS='<option value="30">1 महीना</option><option value="90">3 महीने</option><option value="180">6 महीने</option><option value="365">1 साल</option><option value="3650">10 साल</option>';
+$('nd').innerHTML=DAYS;
 const call=(a,o={})=>fetch(FN,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:a,token:localStorage.sa_adm,...o})}).then(async r=>{const d=await r.json().catch(()=>({}));if(r.status==401&&a!=='admin_login'){localStorage.removeItem('sa_adm');location.reload()}if(!r.ok)throw d.error||'गड़बड़';return d});
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const TZ={timeZone:'Asia/Kolkata'};
+const dt=x=>x?new Date(x).toLocaleDateString('hi-IN',{...TZ,day:'numeric',month:'short',year:'numeric'}):'—';
+const dtt=x=>x?new Date(x).toLocaleString('hi-IN',{...TZ,day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'—';
+const tm=x=>x?new Date(x).toLocaleTimeString('hi-IN',{...TZ,hour:'numeric',minute:'2-digit'}):'';
+const N=n=>Number(n||0).toLocaleString('en-IN');const R=n=>'₹'+N(Math.round(n*100)/100);
+const isPro=u=>u.plan_until&&new Date(u.plan_until)>new Date();
+const ago=x=>{if(!x)return'कभी नहीं';const m=(Date.now()-new Date(x))/6e4;if(m<1)return'अभी';if(m<60)return Math.round(m)+' मिनट पहले';if(m<1440)return Math.round(m/60)+' घंटे पहले';if(m<43200)return Math.round(m/1440)+' दिन पहले';return dt(x)};
+const avatar=u=>u.picture?`<img class="av" src="${esc(u.picture)}" referrerpolicy="no-referrer" alt="">`:`<span class="av">${esc(((u.name||u.email||'?').trim()[0]||'?').toUpperCase())}</span>`;
+let USERS=null,PAYS=null,OV=null,UP=1,PP=1,TAB='dash';const PER=25;
+
 async function login(){try{const d=await call('admin_login',{password:$('pw').value});localStorage.sa_adm=d.token;start()}catch(e){$('lm').textContent='❌ '+e}}
-async function start(){$('login').hidden=true;$('app').hidden=false;const d=await call('admin_get');$('s1').textContent=d.users;$('s2').textContent=d.pro;$('s3').textContent=d.payments;$('s4').textContent=d.revenue;
- for(const k of ['rz_key_id','google_client_id','price_month','price_year','free_minutes'])$(k).value=d.settings[k]||'';$('rz_key_secret').placeholder=d.settings.rz_key_secret?('सेव है: '+d.settings.rz_key_secret+' — बदलना हो तो नया डालें'):'Key Secret डालें';users();pays()}
-async function save(){const s={};for(const k of ['rz_key_id','rz_key_secret','google_client_id','price_month','price_year','free_minutes'])s[k]=$(k).value;try{await call('admin_set',{settings:s});$('sm').textContent='✅ सेव हो गया';$('rz_key_secret').value='';start()}catch(e){$('sm').textContent='❌ '+e}}
-const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');const dt=x=>x?new Date(x).toLocaleDateString('hi-IN'):'';
-async function users(){const d=await call('admin_users',{q:$('q').value});$('ul').innerHTML=d.users.length?d.users.map(u=>{const pro=u.plan_until&&new Date(u.plan_until)>new Date();return `<div class="u"><div class="i"><b>${esc(u.name)}</b> ${esc(u.email)}<br><small>${pro?'⭐ Pro ('+u.plan+') '+dt(u.plan_until)+' तक':'मुफ़्त · इस महीने '+Math.round(u.used/60)+' मिनट'}</small></div>
-<select id="d_${u.id}" style="width:auto"><option value="30">1 महीना</option><option value="90">3 महीने</option><option value="365">1 साल</option><option value="3650">10 साल</option></select><button onclick="grant('${u.id}')">🎁 मुफ़्त Pro दें</button>${pro?`<button class="sec" onclick="revoke('${u.id}')">Pro हटाएँ</button>`:''}</div>`}).join(''):'<p><small>अभी कोई यूज़र नहीं</small></p>'}
-async function grant(id){await call('admin_grant',{user_id:id,days:$('d_'+id).value,plan:'gift'});users();start()}
-async function addEmail(){try{await call('admin_add',{email:$('ne').value,days:$('nd').value});$('nm').textContent='✅ '+$('ne').value+' को Pro मिल गया';$('q').value=$('ne').value;$('ne').value='';users();start()}catch(e){$('nm').textContent='❌ '+e}}
-async function revoke(id){if(confirm('Pro हटाएँ?')){await call('admin_revoke',{user_id:id});users()}}
-async function pays(){const d=await call('admin_payments');$('pl').innerHTML=d.payments.length?'<table><tr><th>तारीख</th><th>ईमेल</th><th>प्लान</th><th>₹</th><th>स्थिति</th></tr>'+d.payments.map(p=>`<tr><td>${dt(p.created_at)}</td><td>${esc(p.email)}</td><td>${p.plan}</td><td>${p.amount/100}</td><td>${p.status==='paid'?'✅':'⏳'}</td></tr>`).join('')+'</table>':'<p><small>अभी कोई पेमेंट नहीं</small></p>'}
-async function chpw(){try{await call('admin_password',{password:$('npw').value});$('pm').textContent='✅ बदल गया'}catch(e){$('pm').textContent='❌ '+e}}
-if(localStorage.sa_adm)start().catch(()=>{});
+function logout(){localStorage.removeItem('sa_adm');location.reload()}
+document.querySelectorAll('#nav a').forEach(a=>a.onclick=()=>tab(a.dataset.t));
+function tab(t){TAB=t;document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));document.querySelectorAll('.tabs>section').forEach(s=>s.classList.toggle('on',s.id==='t-'+t));scrollTo(0,0);
+ if(t==='users'&&!USERS)loadUsers();if(t==='pays'&&!PAYS)loadPays();if(t==='traffic')loadTraffic();if(t==='set')loadSettings();if(t==='dash'&&!OV)loadOverview()}
+function refresh(){USERS=PAYS=OV=null;tab(TAB)}
+async function start(){$('login').hidden=true;$('app').hidden=false;$('rf').hidden=false;try{await loadOverview()}catch(e){}}
+
+/* ---------- dashboard ---------- */
+function warnHtml(w){let h='';if(!w)return h;if(w.google)h+='<div class="warn">⚠️ Google Client ID नहीं डाला गया है'+(w.bad_google?' (जो डाला है वह ग़लत है)':'')+' — यूज़र लॉगिन नहीं कर पाएँगे। <a href="#" onclick="tab(\'set\');return false">सेटिंग खोलें</a></div>';
+ if(w.razorpay)h+='<div class="warn">⚠️ Razorpay Key ID या Key Secret नहीं डाला गया है — पेमेंट नहीं हो पाएगा। <a href="#" onclick="tab(\'set\');return false">सेटिंग खोलें</a></div>';return h}
+const card=(l,v,s='')=>`<div class="st"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+async function loadOverview(){const d=await call('admin_overview');OV=d;const u=d.users,v=d.visits,r=d.revenue;
+ $('warns').innerHTML=warnHtml(d.warn);
+ $('cards').innerHTML=card('👥 कुल यूज़र',N(u.total),(u.blocked?N(u.blocked)+' ब्लॉक':''))+card('🆕 नए यूज़र आज',N(u.new_today),'7 दिन: '+N(u.new_7)+' · 30 दिन: '+N(u.new_30))+card('🟢 आज लॉगिन किया',N(u.active_today))+card('⭐ एक्टिव Pro',N(u.pro))
+  +card('👀 विज़िटर आज',N(v.v_today),'पेज व्यू: '+N(v.pv_today))+card('📅 विज़िटर 7 दिन',N(v.v_7),'पेज व्यू: '+N(v.pv_7))+card('🗓️ विज़िटर 30 दिन',N(v.v_30),'पेज व्यू: '+N(v.pv_30))
+  +card('💰 कुल कमाई',R(r.total))+card('📈 इस महीने की कमाई',R(r.month))+card('✅ सफल पेमेंट',N(r.paid),'⏳ अधूरे: '+N(r.pending))+card('🎧 इस महीने ऑडियो',N(d.minutes)+' मिनट',N(d.usage_users)+' मुफ़्त यूज़र');
+ const s=d.series;chart($('c1'),s.map(x=>x.day),s.map(x=>x.visitors),'#7c3aed',N);chart($('c2'),s.map(x=>x.day),s.map(x=>x.signups),'#db2777',N);chart($('c3'),s.map(x=>x.day),s.map(x=>x.paise/100),'#16a34a',R)}
+function chart(el,labels,vals,color,f){const W=600,H=220,pl=40,pb=26,pt=12,pr=8,mx=Math.max(1,...vals),n=vals.length,bw=(W-pl-pr)/n;
+ const nice=v=>{const p=Math.pow(10,Math.floor(Math.log10(v)));return Math.ceil(v/p)*p};const top=nice(mx);let g='';
+ for(let i=0;i<=4;i++){const y=pt+(H-pt-pb)*(1-i/4);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#eee"/><text x="${pl-5}" y="${y+4}" font-size="11" text-anchor="end" fill="#999">${Number.isInteger(top*i/4)?N(top*i/4):(top*i/4).toFixed(1)}</text>`}
+ vals.forEach((v,i)=>{const h=(H-pt-pb)*v/top,x=pl+i*bw+bw*.15,y=H-pb-h;g+=`<rect x="${x}" y="${y}" width="${bw*.7}" height="${Math.max(h,v?2:0)}" rx="3" fill="${color}"><title>${labels[i]}: ${f(v)}</title></rect>`;
+  if(i%5===4||i===n-1){const [yy,mm,dd]=labels[i].split('-');g+=`<text x="${x+bw*.35}" y="${H-8}" font-size="11" text-anchor="middle" fill="#888">${+dd}/${+mm}</text>`}});
+ const tot=vals.reduce((a,b)=>a+b,0);el.innerHTML=`<svg class="ch" viewBox="0 0 ${W} ${H}">${g}</svg><div class="muted">30 दिन कुल: <b>${f(tot)}</b> · आज: <b>${f(vals[n-1])}</b></div>`}
+
+/* ---------- users ---------- */
+async function loadUsers(){$('ub').innerHTML='<tr><td colspan=6>लोड हो रहा है…</td></tr>';const d=await call('admin_users',{q:''});USERS=d.users;drawUsers()}
+function filtUsers(){if(!USERS)return[];const q=$('uq').value.trim().toLowerCase(),f=$('uf').value,s=$('us').value;
+ let a=USERS.filter(u=>(!q||(u.email||'').toLowerCase().includes(q)||(u.name||'').toLowerCase().includes(q))&&(f==='all'||(f==='pro'&&isPro(u))||(f==='free'&&!isPro(u))||(f==='paid'&&u.paise>0)||(f==='blocked'&&u.blocked)));
+ const t=x=>x?new Date(x).getTime():0;const cmp={seen:(a,b)=>t(b.last_seen)-t(a.last_seen),new:(a,b)=>t(b.created_at)-t(a.created_at),old:(a,b)=>t(a.created_at)-t(b.created_at),paid:(a,b)=>b.paise-a.paise,used:(a,b)=>b.used-a.used,name:(a,b)=>(a.name||a.email||'').localeCompare(b.name||b.email||'','hi')}[s];
+ return a.sort(cmp)}
+function planTag(u){return (u.blocked?'<span class="tag t-blk">🚫 ब्लॉक</span> ':'')+(isPro(u)?`<span class="tag t-pro">⭐ Pro${u.plan&&u.plan!=='gift'?' ('+(u.plan==='year'?'साल':'महीना')+')':u.plan==='gift'?' (गिफ़्ट)':''}</span><br><small>${dt(u.plan_until)} तक</small>`:'<span class="tag t-free">मुफ़्त</span>')}
+function drawUsers(){const a=filtUsers(),pages=Math.max(1,Math.ceil(a.length/PER));UP=Math.min(UP,pages);
+ $('ucount').textContent=N(a.length)+' यूज़र'+(USERS&&a.length!==USERS.length?' (कुल '+N(USERS.length)+' में से)':'');
+ $('ub').innerHTML=a.slice((UP-1)*PER,UP*PER).map(u=>`<tr class="ck" onclick="openUser('${u.id}')"><td><div class="un">${avatar(u)}<div><b>${esc(u.name||'—')}</b><small>${esc(u.email)}</small></div></div></td><td>${dt(u.created_at)}</td><td>${ago(u.last_seen)}</td><td>${planTag(u)}</td><td>${isPro(u)?'<small>असीमित</small>':(u.used/60).toFixed(1)+' मिनट'}</td><td>${u.paise?R(u.paise/100):'—'}</td></tr>`).join('')||'<tr><td colspan=6 class="muted">कोई यूज़र नहीं मिला</td></tr>';
+ $('upg').innerHTML=pages>1?`<button class="sec" ${UP<=1?'disabled':''} onclick="UP--;drawUsers()">← पिछला</button><span>पेज ${UP} / ${pages}</span><button class="sec" ${UP>=pages?'disabled':''} onclick="UP++;drawUsers()">अगला →</button>`:''}
+async function openUser(id){$('dr').hidden=false;$('drp').innerHTML='<p>लोड हो रहा है…</p>';try{const d=await call('admin_user',{user_id:id});const u=d.user,pro=isPro(u),cur=d.usage.find(x=>x.month===d.month);
+ const paid=d.payments.filter(p=>p.status==='paid').reduce((s,p)=>s+p.amount,0)/100;
+ $('drp').innerHTML=`<div class="bar" style="justify-content:space-between"><h3 style="margin:0">👤 यूज़र विवरण</h3><button class="sec" onclick="closeDr()">✕ बंद</button></div>
+ <div class="card"><div class="un" style="margin-bottom:10px">${avatar(u).replace('class="av"','class="av" style="width:52px;height:52px;font-size:22px"')}<div><b style="font-size:17px">${esc(u.name||'—')}</b><small>${esc(u.email)}</small></div></div>
+ <div class="kv"><span>प्लान</span><div>${planTag(u)}</div><span>जुड़े</span><div>${dtt(u.created_at)}${u.pending?' <small>(अभी लॉगिन नहीं किया)</small>':''}</div><span>आख़िरी लॉगिन</span><div>${u.last_seen?dtt(u.last_seen)+' <small>('+ago(u.last_seen)+')</small>':'कभी नहीं'}</div>
+ <span>इस महीने उपयोग</span><div>${((cur?.seconds||0)/60).toFixed(1)} मिनट</div><span>कुल भुगतान</span><div><b>${R(paid)}</b></div></div></div>
+ <div class="card"><h3>⚡ एक्शन</h3><div class="bar"><select id="gd">${DAYS}</select><button onclick="act('admin_grant',{user_id:'${u.id}',days:$('gd').value,plan:'gift'},'${u.id}')">🎁 मुफ़्त Pro दें</button></div>
+ <div class="bar">${pro?`<button class="sec" onclick="if(confirm('इस यूज़र का Pro हटाएँ?'))act('admin_revoke',{user_id:'${u.id}'},'${u.id}')">Pro हटाएँ</button>`:''}<button class="sec" onclick="if(confirm('इस महीने का उपयोग 0 करें?'))act('admin_reset_usage',{user_id:'${u.id}'},'${u.id}')">♻️ इस महीने का उपयोग रीसेट</button>
+ ${u.blocked?`<button class="grn" onclick="act('admin_block',{user_id:'${u.id}',blocked:false},'${u.id}')">✅ अनब्लॉक करें</button>`:`<button class="red" onclick="if(confirm('इस यूज़र को ब्लॉक करें? वह लॉगिन, ऑडियो और पेमेंट नहीं कर पाएगा।'))act('admin_block',{user_id:'${u.id}',blocked:true},'${u.id}')">🚫 ब्लॉक करें</button>`}</div><p class="msg" id="am"></p></div>
+ <div class="card"><h3>💳 पेमेंट (${d.payments.length})</h3>${d.payments.length?'<div class="tw"><table><tr><th>तारीख</th><th>प्लान</th><th>₹</th><th>स्थिति</th><th>Payment ID</th></tr>'+d.payments.map(p=>`<tr><td>${dtt(p.created_at)}</td><td>${planName(p.plan)}</td><td>${R(p.amount/100)}</td><td>${stTag(p.status)}</td><td><small>${esc(p.rz_payment||'—')}</small></td></tr>`).join('')+'</table></div>':'<p class="muted">कोई पेमेंट नहीं</p>'}</div>
+ <div class="card"><h3>🎧 महीनेवार उपयोग</h3>${d.usage.length?'<table><tr><th>महीना</th><th>मिनट</th></tr>'+d.usage.map(x=>`<tr><td>${x.month}</td><td>${(x.seconds/60).toFixed(1)}</td></tr>`).join('')+'</table>':'<p class="muted">कोई उपयोग दर्ज नहीं (Pro का उपयोग नहीं गिना जाता)</p>'}</div>
+ <div class="card"><h3>🌐 हाल की विज़िट</h3>${d.visits.length?'<table><tr><th>दिन</th><th>पेज</th><th>व्यू</th><th>डिवाइस</th></tr>'+d.visits.map(x=>`<tr><td>${dt(x.day)}</td><td>${esc(x.path)}</td><td>${x.hits}</td><td>${x.ua==='mobile'?'📱':'💻'}</td></tr>`).join('')+'</table>':'<p class="muted">कोई विज़िट दर्ज नहीं</p>'}</div>`}catch(e){$('drp').innerHTML='<p>❌ '+esc(e)+'</p><button class="sec" onclick="closeDr()">बंद</button>'}}
+function closeDr(){$('dr').hidden=true}
+async function act(a,o,id){try{await call(a,o);USERS=null;OV=null;await loadUsers();openUser(id)}catch(e){$('am').textContent='❌ '+e}}
+async function addEmail(){try{await call('admin_add',{email:$('ne').value,days:$('nd').value});$('nm').textContent='✅ '+$('ne').value+' को Pro मिल गया';$('uq').value=$('ne').value.trim();$('ne').value='';OV=null;loadUsers()}catch(e){$('nm').textContent='❌ '+e}}
+
+/* ---------- payments ---------- */
+const planName=p=>p==='year'?'1 साल':p==='month'?'1 महीना':esc(p||'—');
+const stTag=s=>s==='paid'?'<span class="tag t-paid">✅ सफल</span>':'<span class="tag t-pend">⏳ अधूरा</span>';
+const istDay=x=>new Date(new Date(x).getTime()+5.5*36e5).toISOString().slice(0,10);
+async function loadPays(){$('pb').innerHTML='<tr><td colspan=6>लोड हो रहा है…</td></tr>';const d=await call('admin_payments');PAYS=d.payments;drawPays()}
+function filtPays(){if(!PAYS)return[];const q=$('pq').value.trim().toLowerCase(),f=$('pf').value,d1=$('pd1').value,d2=$('pd2').value;
+ return PAYS.filter(p=>{const d=istDay(p.created_at);return(!q||[p.email,p.name,p.rz_payment,p.rz_order].some(x=>(x||'').toLowerCase().includes(q)))&&(f==='all'||(f==='paid'?p.status==='paid':p.status!=='paid'))&&(!d1||d>=d1)&&(!d2||d<=d2)})}
+function drawPays(){const a=filtPays(),pages=Math.max(1,Math.ceil(a.length/PER));PP=Math.min(PP,pages);const ok=a.filter(p=>p.status==='paid');
+ $('pcards').innerHTML=card('💰 सफल राशि',R(ok.reduce((s,p)=>s+p.amount,0)/100),'चुने गए फ़िल्टर में')+card('✅ सफल पेमेंट',N(ok.length))+card('⏳ अधूरे',N(a.length-ok.length))+card('📅 महीने के प्लान',N(ok.filter(p=>p.plan==='month').length))+card('🗓️ साल के प्लान',N(ok.filter(p=>p.plan==='year').length));
+ $('pb').innerHTML=a.slice((PP-1)*PER,PP*PER).map(p=>`<tr${p.user_id?` class="ck" onclick="openUser('${p.user_id}')"`:''}><td>${dtt(p.created_at)}</td><td><b>${esc(p.name||'—')}</b><br><small>${esc(p.email||'')}</small></td><td>${planName(p.plan)}</td><td>${R(p.amount/100)}</td><td>${stTag(p.status)}</td><td><small>${esc(p.rz_payment||'—')}</small></td></tr>`).join('')||'<tr><td colspan=6 class="muted">कोई पेमेंट नहीं</td></tr>';
+ $('ppg').innerHTML=pages>1?`<button class="sec" ${PP<=1?'disabled':''} onclick="PP--;drawPays()">← पिछला</button><span>पेज ${PP} / ${pages}</span><button class="sec" ${PP>=pages?'disabled':''} onclick="PP++;drawPays()">अगला →</button>`:''}
+
+/* ---------- CSV ---------- */
+function csv(name,head,rows){const q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};const s='\ufeff'+[head,...rows].map(r=>r.map(q).join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));a.download=name+'-'+istDay(Date.now())+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+const iso=x=>x?new Date(x).toLocaleString('en-IN',{...TZ}):'';
+function csvUsers(){csv('smartawaaz-users',['Name','Email','Joined','Last login','Plan','Pro until','Pro active','Blocked','Minutes this month','Total paid INR','Payments'],filtUsers().map(u=>[u.name,u.email,iso(u.created_at),iso(u.last_seen),u.plan||'',iso(u.plan_until),isPro(u)?'yes':'no',u.blocked?'yes':'no',(u.used/60).toFixed(1),u.paise/100,u.pays]))}
+function csvPays(){csv('smartawaaz-payments',['Date','Name','Email','Plan','Amount INR','Status','Razorpay payment id','Razorpay order id'],filtPays().map(p=>[iso(p.created_at),p.name,p.email,p.plan,p.amount/100,p.status,p.rz_payment,p.rz_order]))}
+
+/* ---------- traffic ---------- */
+function hbars(el,rows,lab,val){const mx=Math.max(1,...rows.map(val));el.innerHTML=rows.length?rows.map(r=>`<div class="hb"><span class="n" title="${esc(lab(r))}">${esc(lab(r))}</span><span class="t"><i style="width:${val(r)*100/mx}%"></i></span><span class="c">${N(val(r))}</span></div>`).join(''):'<p class="muted">अभी कोई डेटा नहीं</p>'}
+async function loadTraffic(){try{const d=await call('admin_traffic',{days:$('tr').value});
+ const tot=d.devices.reduce((s,x)=>s+x.visitors,0)||1,m=d.devices.find(x=>x.ua==='mobile')?.visitors||0,k=d.devices.find(x=>x.ua==='desktop')?.visitors||0;
+ $('tdev').innerHTML=d.devices.length?`<div style="display:flex;height:26px;border-radius:13px;overflow:hidden;margin:6px 0 10px"><div style="width:${m*100/tot}%;background:#7c3aed"></div><div style="width:${k*100/tot}%;background:#db2777"></div></div>
+  <div class="kv"><span>📱 मोबाइल</span><b>${N(m)} (${Math.round(m*100/tot)}%)</b><span>💻 डेस्कटॉप</span><b>${N(k)} (${Math.round(k*100/tot)}%)</b></div>`:'<p class="muted">अभी कोई डेटा नहीं</p>';
+ hbars($('tpg'),d.pages,r=>r.path==='/'?'/ (होम)':r.path,r=>r.views);hbars($('tref'),d.refs,r=>r.ref,r=>r.visitors);
+ $('tvc').textContent='('+N(d.today.length)+')';
+ $('tvb').innerHTML=d.today.map(v=>`<tr><td>${tm(v.first_at)}–${tm(v.last_at)}</td><td>${v.email?'<b>'+esc(v.name||'')+'</b><br><small>'+esc(v.email)+'</small>':'<small>अनाम · '+esc(v.vid.slice(0,8))+'</small>'}</td><td><small>${esc(v.paths)}</small></td><td>${v.views}</td><td>${v.ua==='mobile'?'📱':'💻'}</td><td><small>${esc(v.ref||'सीधे')}</small></td></tr>`).join('')||'<tr><td colspan=6 class="muted">आज अभी कोई विज़िटर नहीं</td></tr>'}catch(e){$('tdev').textContent='❌ '+e}}
+
+/* ---------- settings ---------- */
+async function loadSettings(){const d=await call('admin_get');const S=d.settings;
+ for(const k of ['rz_key_id','google_client_id','price_month','price_year','free_minutes'])$(k).value=S[k]||'';
+ $('rz_key_secret').value='';$('rz_key_secret').placeholder=S.rz_key_secret?('सेव है: '+S.rz_key_secret+' — बदलना हो तो नया डालें'):'Key Secret डालें';
+ $('swarn').innerHTML=warnHtml({google:!S.google_client_id,bad_google:!!S.bad_google_client_id,razorpay:!S.rz_key_id||!S.rz_key_secret})}
+async function save(){const s={};for(const k of ['rz_key_id','rz_key_secret','google_client_id','price_month','price_year','free_minutes'])s[k]=$(k).value;try{await call('admin_set',{settings:s});$('sm').textContent='✅ सेव हो गया';OV=null;loadSettings()}catch(e){$('sm').textContent='❌ '+e}}
+async function chpw(){try{await call('admin_password',{password:$('npw').value});$('pm').textContent='✅ पासवर्ड बदल गया';$('npw').value=''}catch(e){$('pm').textContent='❌ '+e}}
+if(localStorage.sa_adm)start();
 </script></body></html>
