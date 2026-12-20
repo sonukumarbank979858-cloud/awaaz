@@ -1,0 +1,1 @@
+Murli V1.5 by ViuAI (https://huggingface.co/ViuAI/Murli-V1.5), Apache-2.0. Vocos 24kHz ONNX from ViuAI/Murli-V1.0 (Apache-2.0).
