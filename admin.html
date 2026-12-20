@@ -1,0 +1,39 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>एडमिन — SmartAwaaz</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#f6f3ff;color:#222}header{background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff;padding:14px;text-align:center;font-weight:700;font-size:18px}
+main{max-width:900px;margin:auto;padding:12px}.card{background:#fff;border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 2px 10px #0001}h3{margin:0 0 10px}
+label{display:block;font-size:13px;margin:8px 0 3px;color:#555}input,select{width:100%;box-sizing:border-box;padding:10px;border:1px solid #ddd;border-radius:10px;font-size:15px}
+button{border:0;border-radius:10px;padding:10px 14px;color:#fff;background:linear-gradient(90deg,#7c3aed,#db2777);font-weight:600;cursor:pointer;margin-top:10px}.sec{background:#eee;color:#333}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}.stats div{background:#f6f3ff;border-radius:10px;padding:10px}.stats b{display:block;font-size:20px}
+.u{border-bottom:1px solid #eee;padding:10px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.u .i{flex:1;min-width:200px;font-size:14px}.u button{margin:0;padding:7px 10px;font-size:13px}
+.msg{font-size:14px;margin-top:8px}small{color:#777}table{width:100%;font-size:13px;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #eee;text-align:left}</style></head><body>
+<header>🛠️ SmartAwaaz एडमिन पैनल</header><main>
+<div class="card" id="login"><h3>लॉगिन</h3><label>एडमिन पासवर्ड</label><input id="pw" type="password"><button onclick="login()">लॉगिन</button><p class="msg" id="lm"></p></div>
+<div id="app" hidden>
+<div class="card"><div class="stats"><div><b id="s1">-</b>यूज़र</div><div><b id="s2">-</b>Pro यूज़र</div><div><b id="s3">-</b>पेमेंट</div><div><b id="s4">-</b>कमाई ₹</div></div></div>
+<div class="card"><h3>⚙️ सेटिंग</h3>
+<label>Razorpay Key ID</label><input id="rz_key_id" placeholder="rzp_live_...">
+<label>Razorpay Key Secret <small>(सेव होने के बाद छुपा दिखेगा)</small></label><input id="rz_key_secret" type="password" placeholder="नया डालें या खाली छोड़ें">
+<label>Google Client ID <small>(Google लॉगिन के लिए)</small></label><input id="google_client_id" placeholder="....apps.googleusercontent.com">
+<label>महीने का प्लान (₹)</label><input id="price_month" type="number"><label>साल का प्लान (₹)</label><input id="price_year" type="number">
+<label>मुफ़्त मिनट हर महीने</label><input id="free_minutes" type="number">
+<button onclick="save()">💾 सेव करें</button><p class="msg" id="sm"></p></div>
+<div class="card"><h3>👥 यूज़र और मुफ़्त Pro</h3><input id="q" placeholder="ईमेल या नाम से खोजें" oninput="clearTimeout(window.T);T=setTimeout(users,400)"><div id="ul"></div></div>
+<div class="card"><h3>💳 पेमेंट</h3><div id="pl"></div></div>
+<div class="card"><h3>🔑 पासवर्ड बदलें</h3><input id="npw" type="password" placeholder="नया पासवर्ड (कम से कम 6 अक्षर)"><button class="sec" onclick="chpw()">बदलें</button><p class="msg" id="pm"></p></div>
+<button class="sec" onclick="localStorage.removeItem('sa_adm');location.reload()">लॉगआउट</button></div></main>
+<script>
+const FN='https://rypdlwistramwltrekgt.supabase.co/functions/v1/sa',$=id=>document.getElementById(id);
+const call=(a,o={})=>fetch(FN,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:a,token:localStorage.sa_adm,...o})}).then(async r=>{const d=await r.json().catch(()=>({}));if(r.status==401&&a!=='admin_login'){localStorage.removeItem('sa_adm');location.reload()}if(!r.ok)throw d.error||'गड़बड़';return d});
+async function login(){try{const d=await call('admin_login',{password:$('pw').value});localStorage.sa_adm=d.token;start()}catch(e){$('lm').textContent='❌ '+e}}
+async function start(){$('login').hidden=true;$('app').hidden=false;const d=await call('admin_get');$('s1').textContent=d.users;$('s2').textContent=d.pro;$('s3').textContent=d.payments;$('s4').textContent=d.revenue;
+ for(const k of ['rz_key_id','google_client_id','price_month','price_year','free_minutes'])$(k).value=d.settings[k]||'';$('rz_key_secret').placeholder=d.settings.rz_key_secret?('सेव है: '+d.settings.rz_key_secret+' — बदलना हो तो नया डालें'):'Key Secret डालें';users();pays()}
+async function save(){const s={};for(const k of ['rz_key_id','rz_key_secret','google_client_id','price_month','price_year','free_minutes'])s[k]=$(k).value;try{await call('admin_set',{settings:s});$('sm').textContent='✅ सेव हो गया';$('rz_key_secret').value='';start()}catch(e){$('sm').textContent='❌ '+e}}
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');const dt=x=>x?new Date(x).toLocaleDateString('hi-IN'):'';
+async function users(){const d=await call('admin_users',{q:$('q').value});$('ul').innerHTML=d.users.length?d.users.map(u=>{const pro=u.plan_until&&new Date(u.plan_until)>new Date();return `<div class="u"><div class="i"><b>${esc(u.name)}</b> ${esc(u.email)}<br><small>${pro?'⭐ Pro ('+u.plan+') '+dt(u.plan_until)+' तक':'मुफ़्त · इस महीने '+Math.round(u.used/60)+' मिनट'}</small></div>
+<select id="d_${u.id}" style="width:auto"><option value="30">1 महीना</option><option value="90">3 महीने</option><option value="365">1 साल</option><option value="3650">10 साल</option></select><button onclick="grant('${u.id}')">🎁 मुफ़्त Pro दें</button>${pro?`<button class="sec" onclick="revoke('${u.id}')">Pro हटाएँ</button>`:''}</div>`}).join(''):'<p><small>अभी कोई यूज़र नहीं</small></p>'}
+async function grant(id){await call('admin_grant',{user_id:id,days:$('d_'+id).value,plan:'gift'});users();start()}
+async function revoke(id){if(confirm('Pro हटाएँ?')){await call('admin_revoke',{user_id:id});users()}}
+async function pays(){const d=await call('admin_payments');$('pl').innerHTML=d.payments.length?'<table><tr><th>तारीख</th><th>ईमेल</th><th>प्लान</th><th>₹</th><th>स्थिति</th></tr>'+d.payments.map(p=>`<tr><td>${dt(p.created_at)}</td><td>${esc(p.email)}</td><td>${p.plan}</td><td>${p.amount/100}</td><td>${p.status==='paid'?'✅':'⏳'}</td></tr>`).join('')+'</table>':'<p><small>अभी कोई पेमेंट नहीं</small></p>'}
+async function chpw(){try{await call('admin_password',{password:$('npw').value});$('pm').textContent='✅ बदल गया'}catch(e){$('pm').textContent='❌ '+e}}
+if(localStorage.sa_adm)start().catch(()=>{});
+</script></body></html>
