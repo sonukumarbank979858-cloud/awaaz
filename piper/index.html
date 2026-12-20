@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Piper हिंदी — असीमित, तेज़</title>
+<script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
+<style>
+body{margin:0;font-family:system-ui,'Noto Sans Devanagari',sans-serif;background:transparent;color:#2b1d52}
+.c{padding:4px 2px}p{font-size:13px;margin:0 0 8px;color:#5a4a80}
+textarea{width:100%;box-sizing:border-box;min-height:150px;border:1px solid #d9cff5;border-radius:12px;padding:10px;font-size:16px;font-family:inherit}
+.r{display:flex;gap:8px;margin:8px 0}.r>div{flex:1}label{font-size:13px;font-weight:600;display:block;margin-bottom:3px}
+select{width:100%;padding:9px;border-radius:10px;border:1px solid #d9cff5;font-size:15px;background:#fff}
+button{width:100%;padding:13px;border:0;border-radius:12px;font-size:16px;font-weight:700;margin-top:8px;cursor:pointer}
+.g{background:linear-gradient(90deg,#7b3fe4,#d63384);color:#fff}.s{background:#ece6fb;color:#5b2bd1}
+button:disabled{opacity:.6}#m{font-size:14px;margin:8px 0;min-height:20px}audio{width:100%;margin-top:6px}
+a#d{display:none;text-align:center;margin-top:8px;padding:12px;border-radius:12px;background:#1f9d55;color:#fff;font-weight:700;text-decoration:none}
+small{color:#7a6aa0}
+</style></head><body><div class="c">
+<p>🪔 <b>Piper हिंदी</b> — आवाज़ आपके फ़ोन/कंप्यूटर में ही बनती है · कोई सर्वर नहीं, कोई PIN नहीं, कोई सीमा नहीं · बहुत तेज़ · हर आवाज़ पहली बार लगभग 63 MB डाउनलोड (Wi-Fi पर करें), फिर फ़ोन में सेव रहती है।</p>
+<textarea id="t" maxlength="300000" placeholder="यहाँ हिंदी टेक्स्ट लिखें या पेस्ट करें…"></textarea>
+<small id="n">0 / 3,00,000</small>
+<div class="r"><div><label>आवाज़</label><select id="v">
+<option value="hi_IN-pratham-medium">👨 प्रथम (पुरुष)</option>
+<option value="hi_IN-rohan-medium">👨 रोहन (पुरुष)</option>
+<option value="hi_IN-priyamvada-medium">👩 प्रियंवदा (महिला)</option></select></div>
+<div><label>रफ़्तार</label><select id="sp"><option value="1.25">धीमी</option><option value="1.1">थोड़ी धीमी</option><option value="1" selected>सामान्य</option><option value="0.9">तेज़</option><option value="0.8">बहुत तेज़</option></select></div></div>
+<div class="r"><div><label>वाक्यों के बीच ठहराव</label><select id="pz"><option value="0.15">छोटा</option><option value="0.35" selected>सामान्य</option><option value="0.6">लंबा</option></select></div></div>
+<button class="s" id="smp">▶ इस आवाज़ का नमूना सुनें</button>
+<button class="g" id="go">🎵 ऑडियो बनाएँ</button>
+<div id="m"></div><audio id="a" controls hidden></audio><a id="d" download="piper-awaaz.mp3">⬇ MP3 डाउनलोड करें</a>
+<small>लंबा टेक्स्ट अपने-आप वाक्यों में बँटकर बनता है। बनते समय पेज खुला रखें।</small>
+</div>
+<script type="module">
+import {TtsSession} from './piper-tts.js?v=1';
+const $=i=>document.getElementById(i);let cur=null,sess=null,busy=false;
+$('t').oninput=()=>$('n').textContent=$('t').value.length.toLocaleString('en-IN')+' / 3,00,000';
+async function getSess(){const v=$('v').value;if(sess&&cur==v)return sess;TtsSession._instance=null;cur=v;
+ sess=new TtsSession({voiceId:v,progress:p=>{if(p&&p.total&&String(p.url||'').includes('.onnx'))$('m').textContent='आवाज़ डाउनलोड हो रही है (सिर्फ़ पहली बार)… '+Math.round(p.loaded*100/p.total)+'%'}});
+ await sess.waitReady;return sess}
+function split(t){const out=[];t.replace(/\r/g,'').split(/\n+/).forEach(par=>{par=par.trim();if(!par)return;const ss=par.match(/[^।.!?॥]+[।.!?॥]*/g)||[par];let b='';
+ ss.forEach(s=>{s=s.trim();if(!s)return;if((b+' '+s).length>280&&b){out.push(b);b=s}else b=b?b+' '+s:s;while(b.length>380){let k=b.lastIndexOf(',',380);if(k<100)k=b.lastIndexOf(' ',380);if(k<100)k=380;out.push(b.slice(0,k+1));b=b.slice(k+1).trim()}});
+ if(b)out.push(b);out.push('\n')});return out}
+async function pcm(blob){const ab=await blob.arrayBuffer();return new Int16Array(ab.slice(44))}
+function trim(x){let s=0,e=x.length-1;while(s<e&&Math.abs(x[s])<300)s++;while(e>s&&Math.abs(x[e])<300)e--;return x.subarray(Math.max(0,s-400),Math.min(x.length,e+800))}
+async function mp3(parts,sr){const enc=new lamejs.Mp3Encoder(1,sr,64),out=[];let c=0;for(const p of parts){for(let i=0;i<p.length;i+=1152){const b=enc.encodeBuffer(p.subarray(i,i+1152));if(b.length)out.push(b)}if(++c%40==0)await new Promise(r=>setTimeout(r))}out.push(enc.flush());return new Blob(out,{type:'audio/mpeg'})}
+async function run(text,isSample){if(busy)return;busy=true;$('go').disabled=$('smp').disabled=true;$('a').hidden=true;$('d').style.display='none';
+ try{globalThis.PIPER_LS=+$('sp').value;$('m').textContent='तैयार हो रहा है…';const s=await getSess();const ch=split(text);const sr=22050,pz=Math.round(sr*(+$('pz').value));const parts=[];let k=0,tot=ch.filter(x=>x!='\n').length;
+  for(const c of ch){if(c=='\n'){parts.push(new Int16Array(pz));continue}parts.push(trim(await pcm(await s.predict(c))));parts.push(new Int16Array(pz));k++;if(!isSample)$('m').textContent='बन रहा है… '+k+'/'+tot+' ('+Math.round(k*100/tot)+'%)'}
+  $('m').textContent='MP3 बन रहा है…';const blob=await mp3(parts,sr);const u=URL.createObjectURL(blob);$('a').src=u;$('a').hidden=false;$('a').play();
+  if(!isSample){$('d').href=u;$('d').style.display='block'}$('m').textContent='✅ तैयार'}
+ catch(e){console.error(e);$('m').innerHTML='<span style="color:#c0392b">गड़बड़ हुई। इंटरनेट जाँचकर दोबारा दबाएँ।</span>'}
+ busy=false;$('go').disabled=$('smp').disabled=false}
+$('smp').onclick=()=>run('नमस्ते दोस्तों! स्मार्ट आवाज़ में आपका स्वागत है। आप जो भी लिखें, उसे साफ़ हिंदी आवाज़ में सुनिए।',true);
+$('go').onclick=()=>{const t=$('t').value.trim();if(!t){$('m').textContent='पहले टेक्स्ट लिखें।';return}run(t,false)};
+</script></body></html>
