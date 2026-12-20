@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Premium (Pro) प्लान — आवाज़ | Smart Awaaz</title>
+<meta name="description" content="Smart Awaaz Pro: असीमित हिंदी टेक्स्ट से आवाज़। Google से लॉगिन करें और महीने या साल का प्लान लें।">
+<link rel="icon" href="/favicon.ico"><link rel="canonical" href="https://smartawaaz.me/pro.html">
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#f6f3ff;color:#222}
+header{background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff;text-align:center;padding:18px 12px}
+header a{color:#fff;text-decoration:none}header h1{margin:0;font-size:24px;display:flex;gap:10px;justify-content:center;align-items:center}
+header p{margin:6px 0 0;font-size:14px;opacity:.95}
+main{max-width:720px;margin:auto;padding:14px}
+.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 10px #0001}
+h2{margin:0 0 10px;font-size:19px}
+.me{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.me img{width:44px;height:44px;border-radius:50%}.me .g{flex:1;min-width:180px}
+.bar{height:7px;background:#eee;border-radius:4px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#7c3aed,#db2777)}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.plans{grid-template-columns:1fr}}
+.pl{border:2px solid #eee;border-radius:14px;padding:16px;text-align:center;position:relative}
+.pl.best{border-color:#7c3aed}.tag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#7c3aed;color:#fff;font-size:12px;padding:2px 10px;border-radius:10px}
+.pl b{display:block;font-size:30px;margin:6px 0}.pl small{color:#666}
+.btn{border:0;border-radius:12px;padding:12px 18px;color:#fff;background:linear-gradient(90deg,#7c3aed,#db2777);font-weight:700;font-size:16px;cursor:pointer;width:100%;margin-top:10px}
+.btn:disabled{opacity:.6}.sec{background:#eee;color:#333;width:auto;font-size:14px;padding:8px 14px;margin:0}
+ul{padding-left:20px;margin:6px 0}li{margin:6px 0}
+.msg{font-size:14px;margin-top:10px;min-height:1em}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid #eee;text-align:center}td:first-child,th:first-child{text-align:left}
+footer{text-align:center;font-size:13px;padding:18px;color:#666}footer a{color:#7c3aed;margin:0 6px}
+</style></head>
+<body>
+<header><a href="/"><h1><img src="/logo.svg" alt="" width="34" height="34" style="border-radius:9px">आवाज़ Pro</h1></a><p>असीमित ऑडियो · सभी असीमित आवाज़ें · बिना रुकावट</p></header>
+<main>
+<div class="card" id="acc"><h2>👤 आपका खाता</h2><div id="accb">लोड हो रहा है…</div></div>
+
+<div class="card"><h2>⭐ प्लान चुनें</h2>
+<div class="plans">
+ <div class="pl"><div>📅 महीने का प्लान</div><b id="pm">₹—</b><small>30 दिन असीमित</small><button class="btn" data-p="month">महीने का प्लान लें</button></div>
+ <div class="pl best"><span class="tag">सबसे बचत</span><div>🗓️ साल का प्लान</div><b id="py">₹—</b><small id="pym">365 दिन असीमित</small><button class="btn" data-p="year">साल का प्लान लें</button></div>
+</div>
+<p class="msg" id="msg"></p>
+<p style="font-size:12px;color:#777;margin:6px 0 0">🔒 पेमेंट Razorpay से सुरक्षित — UPI, कार्ड, नेटबैंकिंग। यह एक बार का पेमेंट है, अपने-आप दोबारा नहीं कटेगा। पहले से Pro हो तो नया प्लान बची अवधि में जुड़ जाता है।</p>
+</div>
+
+<div class="card"><h2>मुफ़्त बनाम Pro</h2>
+<table><tr><th></th><th>मुफ़्त</th><th>⭐ Pro</th></tr>
+<tr><td>हर महीने ऑडियो</td><td id="fm">— मिनट</td><td>असीमित</td></tr>
+<tr><td>सभी असीमित आवाज़ें</td><td>✅</td><td>✅</td></tr>
+<tr><td>लंबा ऑडियो (घंटों का)</td><td>❌</td><td>✅</td></tr>
+<tr><td>MP3 डाउनलोड</td><td>✅</td><td>✅</td></tr></table>
+</div>
+
+<div class="card"><h2>सवाल-जवाब</h2><ul>
+<li><b>लॉगिन क्यों?</b> ताकि आपका प्लान आपके Gmail से जुड़ा रहे — किसी भी फ़ोन या कंप्यूटर पर उसी Gmail से लॉगिन करें।</li>
+<li><b>पेमेंट कट गया पर Pro नहीं दिखा?</b> पेज रीफ़्रेश करें। फिर भी न दिखे तो smartaudio@gmail.com पर पेमेंट ID भेजें।</li>
+<li><b>प्लान कब ख़त्म होगा?</b> ऊपर "आपका खाता" में तारीख दिखती है।</li>
+</ul></div>
+</main>
+<footer><a href="/">होम</a><a href="/terms.html">नियम और शर्तें</a><a href="/privacy-policy.html">प्राइवेसी पॉलिसी</a><a href="/contact.html">संपर्क करें</a><br>© 2026 आवाज़ · Smart Awaaz</footer>
+<script>
+const FN='https://rypdlwistramwltrekgt.supabase.co/functions/v1/sa',$=id=>document.getElementById(id);
+let C=null,ME=null;
+const call=(a,o={})=>fetch(FN,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:a,token:localStorage.sa_tok,...o})}).then(async r=>{const d=await r.json().catch(()=>({}));if(r.status==401&&a!=='login'){delete localStorage.sa_tok;ME=null;draw()}if(!r.ok)throw d.error||'गड़बड़';return d});
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function gis(){return window.google?.accounts?.id?Promise.resolve():new Promise(ok=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=ok;document.head.appendChild(s)})}
+async function gbtn(box){await gis();google.accounts.id.initialize({client_id:C.google_client_id,callback:async r=>{try{const d=await call('login',{credential:r.credential});localStorage.sa_tok=d.token;ME=d.me;draw();if(window.PENDING){const p=PENDING;PENDING=null;buy(p)}}catch(e){$('msg').textContent='❌ '+e}}});google.accounts.id.renderButton(box,{theme:'filled_blue',size:'large',text:'signin_with',shape:'pill'})}
+function draw(){const b=$('accb');
+ if(!C.google_client_id){b.innerHTML='लॉगिन जल्द चालू होगा।';return}
+ if(!ME){b.innerHTML='<p style="margin:0 0 10px">प्लान लेने के लिए पहले Google से लॉगिन करें।</p><div id="gb"></div>';gbtn($('gb'));return}
+ const until=ME.plan_until?new Date(ME.plan_until).toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric'}):'',pct=Math.min(100,ME.used*100/ME.limit);
+ b.innerHTML='<div class="me">'+(ME.picture?'<img src="'+esc(ME.picture)+'" alt="">':'')+'<div class="g"><b>'+esc(ME.name||ME.email)+'</b><br><small>'+esc(ME.email)+'</small><br>'+(ME.pro?'⭐ <b>Pro चालू</b> — '+until+' तक':'मुफ़्त प्लान: '+fmt(ME.used)+' / '+fmt(ME.limit)+' मिनट इस महीने<div class="bar"><i style="width:'+pct+'%"></i></div>')+'</div><button class="btn sec" id="lo">लॉगआउट</button></div>';
+ $('lo').onclick=()=>{delete localStorage.sa_tok;ME=null;try{google.accounts.id.disableAutoSelect()}catch(e){}draw()}}
+async function buy(plan){const msg=$('msg');
+ if(!C.google_client_id){msg.textContent='लॉगिन अभी चालू नहीं है।';return}
+ if(!ME){window.PENDING=plan;msg.textContent='👆 पहले ऊपर Google से लॉगिन करें, फिर पेमेंट अपने-आप खुलेगा।';$('acc').scrollIntoView({behavior:'smooth'});return}
+ try{msg.textContent='पेमेंट खुल रहा है…';
+  if(!window.Razorpay)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=ok;s.onerror=()=>no('Razorpay लोड नहीं हुआ');document.head.appendChild(s)});
+  const o=await call('order',{plan});msg.textContent='';
+  new Razorpay({key:o.key_id,amount:o.amount,currency:'INR',order_id:o.order_id,name:'Smart Awaaz',description:plan==='year'?'Pro — 1 साल':'Pro — 1 महीना',prefill:{email:ME.email||'',name:ME.name||''},theme:{color:'#7c3aed'},
+   handler:async r=>{try{msg.textContent='पेमेंट जाँच रहे हैं…';const d=await call('verify',r);ME=d.me;draw();msg.innerHTML='✅ <b>Pro चालू हो गया!</b> <a href="/">अब ऑडियो बनाइए →</a>'}catch(e){msg.textContent='❌ '+e}},
+   modal:{ondismiss:()=>{if(!msg.textContent)msg.textContent='पेमेंट रद्द किया गया।'}}}).open()}catch(e){msg.textContent='❌ '+e}}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>buy(b.dataset.p));
+(async()=>{try{C=await call('config')}catch(e){$('accb').textContent='सर्वर से जुड़ नहीं पाए, पेज रीफ़्रेश करें।';return}
+ $('pm').textContent='₹'+C.price_month;$('py').textContent='₹'+C.price_year;$('pym').textContent='सिर्फ़ ₹'+Math.round(C.price_year/12)+' महीना · 365 दिन';$('fm').textContent=C.free_minutes+' मिनट';
+ if(localStorage.sa_tok){try{ME=(await call('me')).me}catch(e){}}draw()})();
+</script>
+</body></html>

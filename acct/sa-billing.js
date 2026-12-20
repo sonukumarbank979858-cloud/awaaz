@@ -10,10 +10,10 @@ const css=`#sab{max-width:900px;margin:10px auto 0;padding:10px 14px;border-radi
 function el(h){const d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild}
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function draw(){let b=document.getElementById('sab');if(!b){b=el('<div id="sab"></div>');const h=document.querySelector('header');(h&&h.parentNode?h.parentNode.insertBefore(b,h.nextSibling):document.body.prepend(b))}
- if(!ME){b.innerHTML='<div class="g">🔐 <b>Google से लॉगिन करें</b> — हर महीने '+C.free_minutes+' मिनट ऑडियो मुफ़्त</div><div id="sab-g"></div>';gbtn(document.getElementById('sab-g'));return}
+ if(!ME){b.innerHTML='<div class="g">🔐 <b>Google से लॉगिन करें</b> — हर महीने '+C.free_minutes+' मिनट ऑडियो मुफ़्त · <a href="/pro.html">⭐ Premium प्लान देखें</a></div><div id="sab-g"></div>';gbtn(document.getElementById('sab-g'));return}
  const pct=Math.min(100,ME.used*100/ME.limit),until=ME.plan_until?new Date(ME.plan_until).toLocaleDateString('hi-IN'):'';
  b.innerHTML=(ME.picture?'<img src="'+esc(ME.picture)+'" alt="">':'')+'<div class="g"><b>'+(ME.name||ME.email)+'</b><br>'+(ME.pro?'⭐ Pro — असीमित ('+until+' तक)':'मुफ़्त: '+fmt(ME.used)+' / '+fmt(ME.limit)+' मिनट इस महीने<div class="bar"><i style="width:'+pct+'%"></i></div>')+'</div>'+(ME.pro?'':'<button class="sab-btn" id="sab-up">⭐ Pro लें</button>')+'<button class="sab-btn sab-out" id="sab-lo">लॉगआउट</button>';
- const u=document.getElementById('sab-up');if(u)u.onclick=plans;document.getElementById('sab-lo').onclick=()=>{delete localStorage.sa_tok;ME=null;draw()}}
+ const u=document.getElementById('sab-up');if(u)u.onclick=()=>location.href='/pro.html';document.getElementById('sab-lo').onclick=()=>{delete localStorage.sa_tok;ME=null;draw()}}
 function gis(){return window.google?.accounts?.id?Promise.resolve():new Promise(ok=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=ok;document.head.appendChild(s)})}
 async function gbtn(box){await gis();google.accounts.id.initialize({client_id:C.google_client_id,callback:async r=>{try{const d=await call('login',{credential:r.credential});localStorage.sa_tok=d.token;ME=d.me;draw();closeM()}catch(e){alert(e)}}});google.accounts.id.renderButton(box,{theme:'filled_blue',size:'large',text:'signin_with',shape:'pill'})}
 function closeM(){document.getElementById('sam')?.remove()}
@@ -21,7 +21,7 @@ function modal(h){closeM();const m=el('<div id="sam"><div class="box">'+h+'<p st
 function needLogin(){const m=modal('<h3 style="margin:0 0 8px">पहले लॉगिन करें</h3><p>ऑडियो बनाने के लिए Google से लॉगिन करें। हर महीने '+C.free_minutes+' मिनट मुफ़्त।</p><div id="sam-g"></div>');gbtn(m.querySelector('#sam-g'))}
 function plans(){const lim=ME&&!ME.pro&&ME.used>=ME.limit;const m=modal('<h3 style="margin:0 0 6px">'+(lim?'इस महीने के मुफ़्त '+C.free_minutes+' मिनट पूरे हो गए':'⭐ Pro लें — असीमित ऑडियो')+'</h3><p style="margin:0;font-size:14px">Pro में सभी असीमित आवाज़ों से जितना चाहें उतना ऑडियो बनाएँ।</p>'
  +'<div class="pl"><div>📅 <b>₹'+C.price_month+'</b> / महीना</div><button class="sab-btn" data-p="month">लें</button></div>'
- +'<div class="pl"><div>🗓️ <b>₹'+C.price_year+'</b> / साल<br><small>सिर्फ़ ₹'+Math.round(C.price_year/12)+' महीना</small></div><button class="sab-btn" data-p="year">लें</button></div><p id="sam-m" style="font-size:13px"></p>');
+ +'<div class="pl"><div>🗓️ <b>₹'+C.price_year+'</b> / साल<br><small>सिर्फ़ ₹'+Math.round(C.price_year/12)+' महीना</small></div><button class="sab-btn" data-p="year">लें</button></div><p id="sam-m" style="font-size:13px"></p><p style="font-size:13px;margin:0"><a href="/pro.html">पूरा Premium पेज खोलें →</a></p>');
  m.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>buy(b.dataset.p,m))}
 async function buy(plan,m){const msg=m.querySelector('#sam-m');try{msg.textContent='पेमेंट खुल रहा है…';
  if(!window.Razorpay)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
