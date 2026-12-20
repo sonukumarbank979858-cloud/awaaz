@@ -41,7 +41,7 @@ audio{width:100%;margin-top:12px}.dl{display:none;margin-top:8px;text-align:cent
 </style></head><body>
 <header><h1>🎙️ आवाज़</h1><p>140+ भाषाएँ · 500+ आवाज़ें सुनकर चुनें · मुफ़्त डाउनलोड · सोनू की आवाज़</p></header>
 <main>
-<div class="tabs"><button id="tb3" class="on" onclick="tab(3)">🔊 आवाज़ें (140+ भाषाएँ)</button><button id="tb4" onclick="tab(4)">🎧 Chirp HD (लंबा ऑडियो)</button><button id="tb5" onclick="tab(5)">🌊 WaveNet + Standard (40 लाख)</button><button id="tb6" onclick="tab(6)">🧠 Neural2 (10 लाख)</button><button id="tb8" onclick="tab(8)">🟠 Polly काजल</button><button id="tb9" onclick="tab(9)">🎵 Supertonic (असीमित)</button><button id="tb2" onclick="tab(2)">🧑 सोनू</button></div>
+<div class="tabs"><button id="tb3" class="on" onclick="tab(3)">🔊 आवाज़ें (140+ भाषाएँ)</button><button id="tb4" onclick="tab(4)">🎧 Chirp HD (लंबा ऑडियो)</button><button id="tb5" onclick="tab(5)">🌊 WaveNet + Standard (40 लाख)</button><button id="tb6" onclick="tab(6)">🧠 Neural2 (10 लाख)</button><button id="tb8" onclick="tab(8)">🟠 Polly काजल</button><button id="tb9" onclick="tab(9)">🎵 Supertonic (असीमित)</button><button id="tb10" onclick="tab(10)">🍬 Mithi Tiny (असीमित)</button><button id="tb2" onclick="tab(2)">🧑 सोनू</button></div>
 
 <section id="t1" hidden><div class="card">
 <textarea id="tx" maxlength="5000" placeholder="यहाँ अपना टेक्स्ट लिखें या पेस्ट करें…"></textarea><div class="cnt"><span id="n">0</span> / 5000</div>
@@ -89,7 +89,7 @@ audio{width:100%;margin-top:12px}.dl{display:none;margin-top:8px;text-align:cent
 <audio id="a4" controls hidden></audio><a class="dl" id="d4" download="awaaz-chirp-hd.mp3">⬇️ पूरा MP3 डाउनलोड</a>
 <p class="small" id="ft4">हर महीने 9,50,000 अक्षर मुफ़्त (Google की मुफ़्त सीमा के अंदर) · रोज़ 3,00,000 तक · सीमा पूरी होते ही अपने-आप रुक जाता है, कोई पैसा नहीं कटता। बनते समय पेज खुला रखें।</p>
 </div></section>
-<section id="t9" hidden><div class="card">
+<section id="t10" hidden><div class="card"><p style="margin:0 0 8px">🍬 <b>Mithi Tiny</b> — सिर्फ़ ~10MB, आपके फ़ोन/ब्राउज़र में ही चलता है, कोई सीमा नहीं। 2 आवाज़ें: <b>सात्विक</b> (पुरुष) और <b>चार्वी</b> (महिला)। 11 भाषाएँ: हिंदी, अंग्रेज़ी, बांग्ला, गुजराती, कन्नड़, मलयालम, मराठी, ओड़िया, पंजाबी, तमिल, तेलुगु। पहली बार मॉडल डाउनलोड होगा, फिर तेज़ चलेगा। भाषा में Hindi चुनें, ▶ Speak दबाएँ, ⬇ से WAV डाउनलोड करें।</p><iframe id="mf10" title="Mithi Tiny" style="width:100%;height:900px;border:0;border-radius:12px;background:#fff" allow="autoplay"></iframe></div></section><section id="t9" hidden><div class="card">
 <p class="small">🎵 Supertonic 3 — आवाज़ आपके फ़ोन/कंप्यूटर में ही बनती है · कोई सर्वर नहीं, कोई PIN नहीं, कोई सीमा नहीं · पहली बार लगभग 400 MB मॉडल डाउनलोड होगा (Wi-Fi पर करें), फिर फ़ोन में सेव रहता है।</p>
 <textarea id="tx9" maxlength="300000" placeholder="यहाँ हिंदी टेक्स्ट लिखें या पेस्ट करें…" oninput="window.up9&&up9()"></textarea><div class="cnt"><a href="#" onclick="$('tx9').value='';window.up9&&up9();return false" style="float:left;color:#b91c1c">✖ मिटाएँ</a><span id="n9">0</span> / 3,00,000</div>
 <div class="row"><div><label>आवाज़</label><select id="vc9"><option value="M1">👨 वीर (M1)</option><option value="M2">👨 करण (M2)</option><option value="M3">👨 मोहन (M3)</option><option value="M4">👨 राघव (M4)</option><option value="M5">👨 देव (M5)</option><option value="F1">👩 सिया (F1)</option><option value="F2">👩 नेहा (F2)</option><option value="F3">👩 मीरा (F3)</option><option value="F4">👩 रिया (F4)</option><option value="F5">👩 तारा (F5)</option></select></div>
@@ -107,7 +107,7 @@ audio{width:100%;margin-top:12px}.dl{display:none;margin-top:8px;text-align:cent
 const API="https://sonu-awaaz.vercel.app/api";
 const J=o=>({method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)});
 const $=i=>document.getElementById(i);
-function tab(n){if(n==9&&!window.ST9){window.ST9=1;const m=document.createElement('script');m.type='module';m.src='st/st.js?v=1';document.head.appendChild(m)}const s=(n==5||n==6||n==8)?4:n;[1,2,3,4,9].forEach(i=>{const t=$('t'+i),b=$('tb'+i);if(t)t.hidden=s!=i;if(b)b.className=n==i?'on':''});$('tb5').className=n==5?'on':'';$('tb6').className=n==6?'on':'';$('tb8').className=n==8?'on':'';if(s==4&&typeof mode4=='function')mode4(n==5?'wn':n==6?'n2':n==8?'pl':'ch')}
+function tab(n){if(n==9&&!window.ST9){window.ST9=1;const m=document.createElement('script');m.type='module';m.src='st/st.js?v=1';document.head.appendChild(m)}if(n==10&&!$('mf10').src)$('mf10').src='mithi/index.html?v=1';const s=(n==5||n==6||n==8)?4:n;[1,2,3,4,9,10].forEach(i=>{const t=$('t'+i),b=$('tb'+i);if(t)t.hidden=s!=i;if(b)b.className=n==i?'on':''});$('tb5').className=n==5?'on':'';$('tb6').className=n==6?'on':'';$('tb8').className=n==8?'on':'';if(s==4&&typeof mode4=='function')mode4(n==5?'wn':n==6?'n2':n==8?'pl':'ch')}
 $('tx').oninput=()=>$('n').textContent=$('tx').value.length;$('tx2').oninput=()=>$('n2').textContent=$('tx2').value.length;
 ['rate','pitch','vol'].forEach((k,i)=>$(k).oninput=()=>$(['rv','pv','vv'][i]).textContent=$(k).value);
 const LN={hi:'हिंदी',en:'English',bn:'বাংলা',ta:'தமிழ்',te:'తెలుగు',mr:'मराठी',gu:'ગુજરાતી',kn:'ಕನ್ನಡ',ml:'മലയാളം',ur:'اردو',pa:'ਪੰਜਾਬੀ',ne:'नेपाली'};

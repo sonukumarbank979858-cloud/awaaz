@@ -1,0 +1,1 @@
+Mithi Tiny browser demo by Oomni (https://huggingface.co/spaces/Oomni/mithi-tiny-demo), model https://huggingface.co/Oomni/mithi-tiny - Apache-2.0. espeak-ng: GPL-3.0 (see vendor/espeak/COPYING).
