@@ -6,12 +6,12 @@ const B='https://huggingface.co/ViuAI/Murli-V1.5/resolve/3eef76212bfee2c4e4ddcd3
 const FILES=[[B+'murli_v15_frontend.onnx',51275954],[B+'murli_v15_cfm_step.onnx',51840440],[VB+'vocos_24khz.onnx',58366077]];
 const CACHE='murli-v15-1',q=id=>document.getElementById(id);
 const box=q('t15card');
-box.innerHTML=`<p style="margin:0 0 8px">🪈 <b>मुरली</b> — कहानी/नैरेशन के लिए बनी साफ़ पुरुष हिंदी आवाज़। आपके फ़ोन/ब्राउज़र में ही बनती है, <b>कोई सीमा नहीं</b>, और YouTube पर इस्तेमाल के लिए कहीं क्रेडिट लिखने की ज़रूरत नहीं (Apache-2.0)। पहली बार ~155MB मॉडल डाउनलोड होगा (Wi-Fi बेहतर), फिर फ़ोन में सेव रहेगा।</p>
+box.innerHTML=`<p style="margin:0 0 8px">🎶 <b>मुरली</b> — कहानी/नैरेशन के लिए बनी साफ़ पुरुष हिंदी आवाज़। आपके फ़ोन/ब्राउज़र में ही बनती है, <b>कोई सीमा नहीं</b>, और YouTube पर इस्तेमाल के लिए कहीं क्रेडिट लिखने की ज़रूरत नहीं (Apache-2.0)। पहली बार ~155MB मॉडल डाउनलोड होगा (Wi-Fi बेहतर), फिर फ़ोन में सेव रहेगा।</p>
 <textarea id="mt15" rows="7" placeholder="यहाँ हिंदी (देवनागरी) में टेक्स्ट लिखें…" style="width:100%;box-sizing:border-box"></textarea>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center">
 <label>रफ़्तार <select id="ms15"><option value="1.05">धीमी</option><option value="0.92" selected>सामान्य</option><option value="0.8">तेज़</option></select></label>
 <label>गुणवत्ता <select id="mq15"><option value="16" selected>बेहतरीन</option><option value="8">जल्दी</option></select></label></div>
-<button id="mb15" style="width:100%">🪈 ऑडियो बनाएँ</button>
+<button id="mb15" style="width:100%">🎶 ऑडियो बनाएँ</button>
 <p id="mm15" style="font-size:13px;margin:8px 0"></p><audio id="ma15" controls style="width:100%;display:none"></audio>
 <div id="md15" style="display:none;gap:8px;margin-top:8px"><a id="mw15" download="murli.mp3">⬇ MP3</a> &nbsp; <a id="mx15" download="murli.wav">⬇ WAV</a></div>`;
 let S=null,T=null,enc=null;
