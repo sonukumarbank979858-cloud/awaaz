@@ -1,6 +1,6 @@
 
-// Supertonic (t9): PIN se bina login (Sonu) — PIN sahi hone par hi login-gate hat-ta hai
-(()=>{const s=document.getElementById('t9'),g=document.getElementById('g9');if(!s||!g)return;
+// आवाज़ें 140+ (t3) — 2026-12-21: Supertonic se hata kar yahan; pehle Supertonic (t9): PIN se bina login (Sonu) — PIN sahi hone par hi login-gate hat-ta hai
+(()=>{const s=document.getElementById('t3'),g=document.getElementById('g3');if(!s||!g)return;
  const w=document.createElement('div');w.innerHTML='<label style="display:block;margin-top:10px">PIN (सोनू वाला, बिना लॉगिन के लिए)</label><input id="sa9code" type="tel" autocomplete="off" placeholder="PIN" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid #d9cff5;font-size:16px;-webkit-text-security:disc"><small id="sa9m"></small>';
  g.parentNode.insertBefore(w,g);const inp=document.getElementById('sa9code'),m=document.getElementById('sa9m');
  const set=ok=>{let k=document.getElementById('pin9ok');if(ok&&!k){k=document.createElement('span');k.id='pin9ok';k.hidden=true;s.appendChild(k)}if(!ok&&k)k.remove()};
