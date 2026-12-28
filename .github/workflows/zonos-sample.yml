@@ -1,0 +1,44 @@
+name: zonos-sample
+on:
+  push:
+    branches: [zonos-samples]
+    paths: ['.github/workflows/zonos-sample.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "git+https://github.com/huggingface/transformers" zyphra-textnorm soundfile safetensors huggingface_hub accelerate
+      - run: |
+          cat > gen.py <<'PY'
+          import torch
+          from huggingface_hub import hf_hub_download
+          from safetensors.torch import load_file
+          from transformers import AutoProcessor, Zonos3MiniForConditionalGeneration
+          mid = "Zyphra/ZONOS3-Mini"
+          proc = AutoProcessor.from_pretrained(mid)
+          model = Zonos3MiniForConditionalGeneration.from_pretrained(mid, torch_dtype=torch.float32).eval()
+          T = {"Ananya": "नमस्ते दोस्तों! मैं अनन्या हूँ। आज हम एक नई कहानी सुनेंगे। आपका ओटीपी चार पाँच आठ दो है, और कल बारह जनवरी है। स्मार्ट आवाज़ पर आपका स्वागत है।",
+               "Arjun": "नमस्ते दोस्तों! मैं अर्जुन हूँ। आज हम एक नई कहानी सुनेंगे। आपका ओटीपी चार पाँच आठ दो है, और कल बारह जनवरी है। स्मार्ट आवाज़ पर आपका स्वागत है।"}
+          for name, t in T.items():
+              v = load_file(hf_hub_download(mid, f"voices/{name}.safetensors"))
+              conv = [{"role": "user", "content": [{"type": "audio"}, {"type": "text", "text": t}]}]
+              inp = proc.apply_chat_template(conv, tokenize=True, return_dict=True,
+                    processor_kwargs={"language": "hi", "text_normalization": False, "speaker_embeddings": v["embedding"][None]})
+              with torch.no_grad():
+                  out = model.generate(**inp, return_dict_in_generate=True)
+              proc.save_audio(proc.decode(out.audio_sequences, out.sequences), f"{name}.wav")
+          PY
+          python gen.py
+          mkdir -p samples && for n in Ananya Arjun; do ffmpeg -y -loglevel error -i $n.wav -b:a 128k samples/zonos-$n-hindi.mp3; done
+          git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add samples && git commit -m "ZONOS Hindi samples" && git push
