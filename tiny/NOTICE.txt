@@ -1,0 +1,7 @@
+रसा हिंदी tab (smartawaaz.me)
+- Model: Indic Tiny TTS Hindi by Sulabh Katiyar — https://huggingface.co/sulabhkatiyar/indic-tiny-tts-hindi
+  Weights CC BY 4.0, trained on AI4Bharat Rasa (CC BY 4.0). Vocoder: Vocos (charactr/vocos-mel-24khz), MIT.
+- front.zip: the model's Python text frontend (indic_tiny_tts/frontend + textnorm), MIT; third-party tables keep their
+  licences (see LICENSE-* files inside; romanised tables CC BY-SA 4.0, unused by default).
+- core.js / worker.js: JavaScript port of indic_tiny_tts/export/onnx_infer.py (MIT).
+Attribution for videos: "Voice: Indic Tiny TTS Hindi by Sulabh Katiyar (CC BY 4.0), trained on AI4Bharat Rasa (CC BY 4.0)."
